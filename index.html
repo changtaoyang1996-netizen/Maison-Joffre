@@ -333,8 +333,10 @@
     const GARMENT_TYPES = [
       { id: '2pieces', label: 'Costume 2 Pièces', cn: '两件套西装', desc: 'Veste + Pantalon', pieces: ['veste', 'pantalon'] },
       { id: '3pieces', label: 'Costume 3 Pièces', cn: '三件套西装', desc: 'Veste + Pantalon + Gilet', pieces: ['veste', 'pantalon', 'gilet'] },
+      { id: '2pieces_chemise', label: 'Costume 2 Pièces + Chemise', cn: '两件套西装 + 衬衫', desc: 'Veste + Pantalon + Chemise', pieces: ['veste', 'pantalon', 'chemise'] },
       { id: 'veste',   label: 'Veste / Blazer seul', cn: '单西上衣', desc: 'Veste structurée ou sport', pieces: ['veste'] },
       { id: 'pantalon',label: 'Pantalon seul', cn: '单西裤', desc: 'Pantalon sartorial sur mesure', pieces: ['pantalon'] },
+      { id: 'chemise', label: 'Chemise sur mesure', cn: '定制衬衫', desc: 'Col, poignets, gorge & coupe', pieces: ['chemise'] },
       { id: 'gilet',   label: 'Gilet seul', cn: '单马夹', desc: 'Gilet droit ou croisé', pieces: ['gilet'] },
     ];
 
@@ -600,6 +602,56 @@
           ]
         },
       ],
+      chemise: [
+        {
+          key: 'col', title: 'Forme du col', cn: '领型设计',
+          options: [
+            { value: 'francais', label: 'Col Français (Semi-italien)', cn: '法式温莎领', desc: 'Équilibré et polyvalent, parfait avec ou sans cravate.' },
+            { value: 'italien', label: 'Col Italien ouvert (Cutaway)', cn: '意式一字领', desc: 'Pointes écartées, élégance contemporaine affirmée.' },
+            { value: 'boutonne', label: 'Col Boutonné (Button-down)', cn: '纽扣领', desc: 'Pointes maintenues, esprit sport-chic et décontracté.' },
+            { value: 'mao', label: 'Col Mao / Officier', cn: '立领 / 中山领', desc: 'Col droit épuré sans rabat, minimaliste et moderne.' },
+            { value: 'casse', label: 'Col Cassé (Cérémonie)', cn: '翼领 / 礼服领', desc: 'Dédié au nœud papillon, smoking et grandes soirées.' },
+          ]
+        },
+        {
+          key: 'poignets', title: 'Poignets de manche', cn: '袖口款式',
+          options: [
+            { value: 'biseaute', label: 'Simple biseauté', cn: '斜角单袖', desc: 'Angles coupés nets, le grand classique sartorial.' },
+            { value: 'arrondi', label: 'Simple arrondi', cn: '圆角单袖', desc: 'Courbe douce et discrète pour un usage quotidien.' },
+            { value: 'mousquetaire', label: 'Mousquetaire (Manchettes)', cn: '法式双叠袖', desc: 'Replié pour boutons de manchette, raffinement absolu.' },
+          ]
+        },
+        {
+          key: 'gorge', title: 'Gorge (Patte de boutonnage)', cn: '门襟工艺',
+          options: [
+            { value: 'simple', label: 'Gorge simple (Française)', cn: '平门襟 / 法式', desc: 'Ligne lisse sans surpiqûre apparente, très habillée.' },
+            { value: 'americaine', label: 'Gorge américaine', cn: '明门襟 / 美式', desc: 'Bande rapportée surpiquée, tenue nette et casual chic.' },
+            { value: 'cachee', label: 'Gorge cachée', cn: '暗门襟', desc: 'Boutons dissimulés sous patte, idéale cérémonie.' },
+          ]
+        },
+        {
+          key: 'poche', title: 'Poche poitrine', cn: '胸袋',
+          options: [
+            { value: 'sans', label: 'Sans poche', cn: '无胸袋', desc: 'Devant parfaitement épuré et formel.' },
+            { value: 'une', label: '1 poche poitrine', cn: '单胸袋', desc: 'Pratique côté cœur, esprit business décontracté.' },
+          ]
+        },
+        {
+          key: 'dos', title: 'Dos & Aisance', cn: '后背版型',
+          options: [
+            { value: 'lisse_pinces', label: 'Dos lisse cintré (Pinces)', cn: '收省修身背', desc: 'Silhouette nette et ajustée sans excès de tissu.' },
+            { value: 'pli_central', label: 'Pli d’aisance central', cn: '后中工字褶', desc: 'Confort supplémentaire aux épaules.' },
+            { value: 'plis_lateraux', label: '2 plis latéraux', cn: '两侧活褶', desc: 'Tradition anglaise, liberté de mouvement optimale.' },
+          ]
+        },
+        {
+          key: 'bas', title: 'Bas de chemise', cn: '下摆形状',
+          options: [
+            { value: 'arrondi', label: 'Arrondi classique', cn: '圆弧下摆', desc: 'Conçu pour rester parfaitement rentré dans le pantalon.' },
+            { value: 'droit', label: 'Bas droit', cn: '平下摆', desc: 'Polyvalent, peut se porter à l’extérieur.' },
+          ]
+        },
+      ],
     };
 
     const FABRIC_RENDERS = [
@@ -821,6 +873,11 @@
         gilet: {
           boutonnage: 'droit_5', encolure: 'v_classique', dos: 'doublure',
         },
+        chemise: {
+          col: 'francais', poignets: 'biseaute', gorge: 'simple',
+          poche: 'sans', dos: 'lisse_pinces', bas: 'arrondi',
+          monogramme: false, monogrammeTexte: '',
+        },
         notesStyle: '',
       },
       fabric: {
@@ -859,6 +916,7 @@
             veste: { ...defaultState.style.veste, ...(parsed.style?.veste || {}) },
             pantalon: { ...defaultState.style.pantalon, ...(parsed.style?.pantalon || {}) },
             gilet: { ...defaultState.style.gilet, ...(parsed.style?.gilet || {}) },
+            chemise: { ...defaultState.style.chemise, ...(parsed.style?.chemise || {}) },
           },
           fabric: { ...defaultState.fabric, ...(parsed.fabric || {}) },
           profile: { ...defaultState.profile, ...(parsed.profile || {}) },
@@ -900,10 +958,12 @@
         steps.push({ id: 'tissus', title: 'Tissus & Rendu', sub: getFabricLabelShort(), mobile: 'Tissus' });
       }
       steps.push({ id: 'profil', title: 'Fiche Client', sub: 'Profil & morphologie', mobile: 'Profil' });
-      if (hasPiece('veste')) {
+      if (hasPiece('veste') || hasPiece('chemise')) {
         const vReq = MEASUREMENTS.filter((m) => m.section === 'veste' && m.required);
         const vDone = vReq.filter((m) => isFilled(m.id)).length;
-        steps.push({ id: 'veste', title: 'Mesures Veste', sub: `${vDone} / ${vReq.length} obligatoires`, mobile: 'Veste' });
+        const mTitle = hasPiece('veste') && hasPiece('chemise') ? 'Mesures Veste & Chemise' : hasPiece('chemise') ? 'Mesures Chemise (Corps)' : 'Mesures Veste';
+        const mMob = hasPiece('veste') ? 'Veste' : 'Chemise';
+        steps.push({ id: 'veste', title: mTitle, sub: `${vDone} / ${vReq.length} obligatoires`, mobile: mMob });
       }
       if (hasPiece('pantalon')) {
         const pReq = MEASUREMENTS.filter((m) => m.section === 'pantalon' && m.required);
@@ -971,6 +1031,149 @@
      * 1. SCHÉMAS VECTORIELS DÉDIÉS POUR CHAQUE OPTION DU CONFIGURATEUR
      * =========================================================================
      */
+
+    /**
+     * =========================================================================
+     * PLANCHES D'ATELIER SARTORIALES (6 SILHOUETTES D'INSPIRATION HAUTE TENUE)
+     * =========================================================================
+     */
+    function renderInspirationPlateSVG(id) {
+      const configs = {
+        parisien_croise: {
+          bg1: '#F2EAE0', bg2: '#E5D8C7', suit: '#18233C', pat: 'rayures',
+          croise: true, lapel: 'pointe', wide: true, tie: '#6E262B', shirt: '#FDFBF7',
+          pocket: 'rabats', gilet: false, pantColor: '#18233C', gurkha: false, bow: false
+        },
+        napolitain_souple: {
+          bg1: '#F4EDE4', bg2: '#E6DACB', suit: '#223659', pat: 'faux_uni',
+          croise: false, lapel: 'crante', wide: false, tie: '#9E7B4F', shirt: '#F8FBFF',
+          pocket: 'plaquees', gilet: false, pantColor: '#223659', gurkha: false, bow: false
+        },
+        business_savile: {
+          bg1: '#EFECE8', bg2: '#DFD8CE', suit: '#373B40', pat: 'uni',
+          croise: false, lapel: 'crante', wide: false, tie: '#5C2228', shirt: '#FFFFFF',
+          pocket: 'rabats', gilet: false, pantColor: '#373B40', gurkha: false, bow: false
+        },
+        flanelle_3p: {
+          bg1: '#F1EBE3', bg2: '#E2D6C5', suit: '#63686E', pat: 'prince_galles',
+          croise: false, lapel: 'crante', wide: true, tie: '#2C3E50', shirt: '#FDFBF7',
+          pocket: 'inclines', gilet: true, pantColor: '#63686E', gurkha: false, bow: false
+        },
+        smoking_soiree: {
+          bg1: '#231D1A', bg2: '#3B302A', suit: '#141416', pat: 'uni',
+          croise: false, lapel: 'chale', wide: false, tie: '#111111', shirt: '#FFFFFF',
+          pocket: 'passepoilees', gilet: false, pantColor: '#141416', gurkha: false, bow: true
+        },
+        croisiere_hopsack: {
+          bg1: '#F6EFE6', bg2: '#E8DAC8', suit: '#5E4132', pat: 'faux_uni',
+          croise: false, lapel: 'crante', wide: false, tie: null, shirt: '#F9F6F0',
+          pocket: 'plaquees', gilet: false, pantColor: '#C9B9A2', gurkha: true, bow: false
+        }
+      };
+      const c = configs[id] || configs.business_savile;
+      const pid = `pl_${id}`;
+      let patDef = '';
+      if (c.pat === 'rayures') {
+        patDef = `<pattern id="${pid}p" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="2" y1="0" x2="2" y2="8" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/></pattern>`;
+      } else if (c.pat === 'prince_galles') {
+        patDef = `<pattern id="${pid}p" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 H12 M0 9 H12 M3 0 V12 M9 0 V12" stroke="rgba(255,255,255,0.18)" stroke-width="0.7"/><path d="M0 6 H12 M6 0 V12" stroke="rgba(0,0,0,0.2)" stroke-width="0.8"/></pattern>`;
+      } else if (c.pat === 'faux_uni') {
+        patDef = `<pattern id="${pid}p" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.6" fill="rgba(255,255,255,0.16)"/></pattern>`;
+      }
+
+      const lw = c.wide ? 16 : 12;
+      const btnY = c.bow ? 132 : c.croise ? 132 : 122;
+
+      let lapelSvg = '';
+      if (c.lapel === 'chale') {
+        lapelSvg = `
+          <path d="M 105 46 C 93 74, 96 104, 120 ${btnY} L 120 ${btnY-7} C 108 100, 106 72, 112 47 Z" fill="#2A2A2E" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+          <path d="M 135 46 C 147 74, 144 104, 120 ${btnY} L 120 ${btnY-7} C 132 100, 134 72, 128 47 Z" fill="#2A2A2E" stroke="rgba(255,255,255,0.22)" stroke-width="0.8"/>
+        `;
+      } else if (c.lapel === 'pointe') {
+        lapelSvg = `
+          <path d="M 109 46 L 98 63 L 104 68 L ${104-lw} 60 L 120 ${btnY} L 120 ${btnY-8} L 112 48 Z" fill="${c.suit}" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+          <path d="M 131 46 L 142 63 L 136 68 L ${136+lw} 60 L 120 ${btnY} L 120 ${btnY-8} L 128 48 Z" fill="${c.suit}" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+        `;
+      } else {
+        lapelSvg = `
+          <path d="M 109 46 L 97 64 L 103 68 L ${104-lw} 74 L 120 ${btnY} L 120 ${btnY-8} L 112 48 Z" fill="${c.suit}" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+          <path d="M 131 46 L 143 64 L 137 68 L ${136+lw} 74 L 120 ${btnY} L 120 ${btnY-8} L 128 48 Z" fill="${c.suit}" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+        `;
+      }
+
+      const btns = c.croise
+        ? [116, 132, 148].map((y, i) => `<circle cx="111" cy="${y}" r="2.3" fill="${i===0?'rgba(227,198,158,0.6)':'#E3C69E'}"/><circle cx="129" cy="${y}" r="2.3" fill="${i===0?'rgba(227,198,158,0.6)':'#E3C69E'}"/>`).join('')
+        : c.bow
+          ? `<circle cx="120" cy="${btnY+4}" r="2.5" fill="#2A2A2E" stroke="#E3C69E" stroke-width="0.7"/>`
+          : `<line x1="120" y1="${btnY}" x2="120" y2="188" stroke="rgba(0,0,0,0.35)" stroke-width="1"/><circle cx="120" cy="${btnY+4}" r="2.3" fill="#E3C69E"/><circle cx="120" cy="${btnY+20}" r="2.3" fill="#E3C69E"/>`;
+
+      const pock = c.pocket === 'plaquees'
+        ? `<path d="M 90 156 H 108 V 172 Q 108 177 99 177 Q 90 177 90 172 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/><path d="M 132 156 H 150 V 172 Q 150 177 141 177 Q 132 177 132 172 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>`
+        : c.pocket === 'inclines'
+          ? `<path d="M 88 162 L 108 157 L 108 163 L 88 168 Z" fill="rgba(0,0,0,0.2)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/><path d="M 152 162 L 132 157 L 132 163 L 152 168 Z" fill="rgba(0,0,0,0.2)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/><rect x="90" y="148" width="12" height="4.5" rx="0.8" fill="rgba(0,0,0,0.22)"/>`
+          : c.pocket === 'passepoilees'
+            ? `<line x1="89" y1="160" x2="108" y2="160" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/><line x1="132" y1="160" x2="151" y2="160" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>`
+            : `<rect x="89" y="158" width="19" height="6" rx="1" fill="rgba(0,0,0,0.2)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/><rect x="132" y="158" width="19" height="6" rx="1" fill="rgba(0,0,0,0.2)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>`;
+
+      const neckWear = c.bow
+        ? `<path d="M 112 52 L 120 56 L 128 52 L 128 60 L 120 56 L 112 60 Z" fill="#18181A"/>`
+        : c.tie
+          ? `<path d="M 117 50 L 123 50 L 124 58 L 120 108 L 116 58 Z" fill="${c.tie}"/>`
+          : `<path d="M 110 46 L 120 68 L 130 46" fill="none" stroke="#D5C6B4" stroke-width="1"/>`;
+
+      const giletSvg = c.gilet
+        ? `<path d="M 104 68 L 120 98 L 136 68 L 138 148 L 120 140 L 102 148 Z" fill="${c.suit}" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/><circle cx="120" cy="108" r="1.6" fill="#E3C69E"/><circle cx="120" cy="118" r="1.6" fill="#E3C69E"/><circle cx="120" cy="128" r="1.6" fill="#E3C69E"/>`
+        : '';
+
+      const gurkhaSvg = c.gurkha
+        ? `<path d="M 88 182 H 134 L 139 186 L 134 190 H 88 Z" fill="rgba(0,0,0,0.08)" stroke="#9E7B4F" stroke-width="1.1"/><rect x="136" y="183" width="5" height="6" rx="1" fill="none" stroke="#9E7B4F" stroke-width="1.2"/>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 240 210" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="${pid}bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c.bg1}"/>
+              <stop offset="100%" stop-color="${c.bg2}"/>
+            </linearGradient>
+            <linearGradient id="${pid}sh" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(0,0,0,0.22)"/>
+              <stop offset="30%" stop-color="rgba(255,255,255,0.10)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.30)"/>
+            </linearGradient>
+            ${patDef}
+          </defs>
+          <rect width="240" height="210" fill="url(#${pid}bg)"/>
+          <!-- Cadre atelier fin -->
+          <rect x="8" y="8" width="224" height="194" rx="10" fill="none" stroke="${c.bow ? 'rgba(227,198,158,0.22)' : 'rgba(46,37,31,0.10)'}" stroke-width="1"/>
+          <!-- Buste tailleur bois -->
+          <rect x="111" y="26" width="18" height="22" rx="7" fill="#E6DACA" stroke="#BFA98E" stroke-width="0.9"/>
+          <ellipse cx="120" cy="24" rx="10" ry="3.8" fill="#8C6440"/>
+          <circle cx="120" cy="20" r="3.2" fill="#C9A26B"/>
+          <!-- Pantalon -->
+          <path d="M 88 176 L 152 176 L 156 212 L 125 212 L 120 198 L 115 212 L 84 212 Z" fill="${c.pantColor}"/>
+          ${patDef && c.pantColor === c.suit ? `<path d="M 88 176 L 152 176 L 156 212 L 125 212 L 120 198 L 115 212 L 84 212 Z" fill="url(#${pid}p)"/>` : ''}
+          <path d="M 88 176 L 152 176 L 156 212 L 125 212 L 120 198 L 115 212 L 84 212 Z" fill="url(#${pid}sh)"/>
+          ${gurkhaSvg}
+          <!-- Veste -->
+          <path d="M 101 46 L 67 57 L 56 172 L 73 174 L 83 102 L 87 146 L 82 192 Q 100 197 118 192 L 120 185 L 122 192 Q 140 197 158 192 L 153 146 L 157 102 L 167 174 L 184 172 L 173 57 L 139 46 Z" fill="${c.suit}"/>
+          ${patDef ? `<path d="M 101 46 L 67 57 L 56 172 L 73 174 L 83 102 L 87 146 L 82 192 Q 100 197 118 192 L 120 185 L 122 192 Q 140 197 158 192 L 153 146 L 157 102 L 167 174 L 184 172 L 173 57 L 139 46 Z" fill="url(#${pid}p)"/>` : ''}
+          <path d="M 101 46 L 67 57 L 56 172 L 73 174 L 83 102 L 87 146 L 82 192 Q 100 197 118 192 L 120 185 L 122 192 Q 140 197 158 192 L 153 146 L 157 102 L 167 174 L 184 172 L 173 57 L 139 46 Z" fill="url(#${pid}sh)"/>
+          <!-- Chemise & cravate -->
+          <path d="M 106 46 L 120 ${btnY-8} L 134 46 Z" fill="${c.shirt}"/>
+          ${neckWear}
+          ${giletSvg}
+          ${lapelSvg}
+          ${btns}
+          ${pock}
+          <!-- Pochette -->
+          <path d="M 134 88 L 148 85 L 146 80 L 137 84 Z" fill="#FDFBF7" opacity="0.92"/>
+          <line x1="133" y1="88" x2="149" y2="85" stroke="rgba(0,0,0,0.35)" stroke-width="1.3"/>
+        </svg>
+      `;
+    }
+
     function renderStyleOptionIcon(piece, key, value, active) {
       const stroke = active ? '#E3C69E' : '#4B3E35';
       const accent = active ? '#FDFBF7' : '#BE6A3B';
@@ -1109,6 +1312,48 @@
         else inner += `<rect x="15" y="13" width="18" height="21" fill="${accent}" opacity="0.22"/>`;
       }
 
+      // --- CHEMISE ---
+      else if (piece === 'chemise' && key === 'col') {
+        if (value === 'francais') {
+          inner = `<path d="M10 14 Q24 9 38 14 L34 26 L24 20 L14 26 Z" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/><line x1="24" y1="20" x2="24" y2="39" stroke="${stroke}" stroke-width="1.4"/><circle cx="24" cy="26" r="1.4" fill="${accent}"/>`;
+        } else if (value === 'italien') {
+          inner = `<path d="M8 15 Q24 10 40 15 L41 23 L24 19 L7 23 Z" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/><line x1="24" y1="19" x2="24" y2="39" stroke="${stroke}" stroke-width="1.4"/>`;
+        } else if (value === 'boutonne') {
+          inner = `<path d="M11 14 Q24 9 37 14 L34 29 L24 20 L14 29 Z" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15" cy="26" r="1.4" fill="${accent}"/><circle cx="33" cy="26" r="1.4" fill="${accent}"/><line x1="24" y1="20" x2="24" y2="39" stroke="${stroke}" stroke-width="1.3"/>`;
+        } else if (value === 'mao') {
+          inner = `<path d="M13 18 Q24 13 35 18 L35 24 Q24 20 13 24 Z" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linejoin="round"/><line x1="24" y1="22" x2="24" y2="39" stroke="${stroke}" stroke-width="1.4"/><circle cx="24" cy="28" r="1.4" fill="${accent}"/>`;
+        } else { // casse
+          inner = `<path d="M13 15 Q24 11 35 15 L36 22 L31 20 L24 22 L17 20 L12 22 Z" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 26 L24 29 L30 26 L30 32 L24 29 L18 32 Z" fill="${stroke}"/>`;
+        }
+      } else if (piece === 'chemise' && key === 'poignets') {
+        if (value === 'biseaute') {
+          inner = `<path d="M12 10 V30 L17 36 H31 L36 30 V10" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linejoin="round"/><circle cx="24" cy="28" r="1.8" fill="${accent}"/>`;
+        } else if (value === 'arrondi') {
+          inner = `<path d="M12 10 V27 Q12 36 24 36 Q36 36 36 27 V10" fill="none" stroke="${accent}" stroke-width="1.9"/><circle cx="24" cy="28" r="1.8" fill="${accent}"/>`;
+        } else { // mousquetaire
+          inner = `<path d="M12 10 V36 H36 V10" fill="none" stroke="${stroke}" stroke-width="1.6"/><rect x="11" y="23" width="26" height="13" fill="${accent}" opacity="0.2" stroke="${accent}" stroke-width="1.8"/><rect x="21" y="27" width="6" height="4" rx="1" fill="${accent}"/>`;
+        }
+      } else if (piece === 'chemise' && key === 'gorge') {
+        if (value === 'simple') {
+          inner = `<line x1="24" y1="9" x2="24" y2="39" stroke="${stroke}" stroke-width="1.6"/><circle cx="24" cy="16" r="1.8" fill="${accent}"/><circle cx="24" cy="24" r="1.8" fill="${accent}"/><circle cx="24" cy="32" r="1.8" fill="${accent}"/>`;
+        } else if (value === 'americaine') {
+          inner = `<rect x="20" y="9" width="8" height="30" fill="none" stroke="${accent}" stroke-width="1.6"/><circle cx="24" cy="16" r="1.7" fill="${accent}"/><circle cx="24" cy="24" r="1.7" fill="${accent}"/><circle cx="24" cy="32" r="1.7" fill="${accent}"/>`;
+        } else {
+          inner = `<rect x="20" y="9" width="8" height="30" fill="${accent}" opacity="0.16" stroke="${accent}" stroke-width="1.6"/><line x1="24" y1="12" x2="24" y2="36" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+        }
+      } else if (piece === 'chemise' && key === 'poche') {
+        inner = `<rect x="10" y="10" width="28" height="28" rx="3" fill="none" stroke="${muted}" stroke-width="1.2"/>`;
+        if (value === 'une') inner += `<path d="M24 16 H34 V28 L29 31 L24 28 Z" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linejoin="round"/>`;
+      } else if (piece === 'chemise' && key === 'dos') {
+        inner = `<path d="M12 10 H36 L38 38 H10 Z" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+        if (value === 'lisse_pinces') inner += `<line x1="18" y1="22" x2="18" y2="36" stroke="${accent}" stroke-width="1.7"/><line x1="30" y1="22" x2="30" y2="36" stroke="${accent}" stroke-width="1.7"/>`;
+        else if (value === 'pli_central') inner += `<line x1="22" y1="13" x2="22" y2="36" stroke="${accent}" stroke-width="1.7"/><line x1="26" y1="13" x2="26" y2="36" stroke="${accent}" stroke-width="1.7"/>`;
+        else inner += `<line x1="15" y1="13" x2="15" y2="36" stroke="${accent}" stroke-width="1.7"/><line x1="33" y1="13" x2="33" y2="36" stroke="${accent}" stroke-width="1.7"/>`;
+      } else if (piece === 'chemise' && key === 'bas') {
+        if (value === 'arrondi') inner = `<path d="M10 12 V29 Q24 38 38 29 V12" fill="none" stroke="${accent}" stroke-width="2"/>`;
+        else inner = `<path d="M10 12 V33 H38 V12" fill="none" stroke="${accent}" stroke-width="2"/>`;
+      }
+
       return `
         <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center border ${active ? 'border-[#E3C69E]/35' : 'border-sand'}" style="background:${fillBg}">
           <svg viewBox="0 0 48 48" class="w-9 h-9">${inner}</svg>
@@ -1141,14 +1386,16 @@
       const activeTab = state.configPieceTab || 'veste';
       const isFocus = state.mannequinFocus !== false;
 
-      // En mode Focus sur Pantalon ou Gilet, on retire la veste pour révéler tous les détails
-      const showVeste = hasPiece('veste') && !(isFocus && (activeTab === 'pantalon' || activeTab === 'gilet'));
+      // En mode Focus sur Pantalon, Gilet ou Chemise, on retire la veste pour révéler tous les détails
+      const showVeste = hasPiece('veste') && !(isFocus && (activeTab === 'pantalon' || activeTab === 'gilet' || activeTab === 'chemise'));
       const showPant  = hasPiece('pantalon');
-      const showGilet = hasPiece('gilet') && !(isFocus && activeTab === 'pantalon');
+      const showGilet = hasPiece('gilet') && !(isFocus && (activeTab === 'pantalon' || activeTab === 'chemise'));
+      const isChemiseFocus = activeTab === 'chemise' && hasPiece('chemise');
 
       const sv = state.style.veste;
       const sp = state.style.pantalon;
       const sg = state.style.gilet;
+      const sc = state.style.chemise || defaultState.style.chemise;
 
       // ViewBox dynamique selon le focus
       let viewBox = '0 0 240 408';
@@ -1163,6 +1410,9 @@
         } else if (activeTab === 'gilet' && hasPiece('gilet')) {
           viewBox = '46 52 148 182';
           focusLabel = 'Zoom Gilet (sans veste)';
+        } else if (activeTab === 'chemise' && hasPiece('chemise')) {
+          viewBox = '38 44 164 190';
+          focusLabel = 'Zoom Chemise';
         }
       }
 
@@ -1432,7 +1682,57 @@
         <rect x="110" y="48" width="20" height="24" rx="8" fill="#E6DACA" stroke="#BFA98E" stroke-width="1"/>
         <ellipse cx="120" cy="46" rx="11" ry="4.5" fill="url(#mjNeckWood)"/>
         <circle cx="120" cy="42" r="4" fill="#C9A26B"/>
-        ${!showVeste ? `<path d="M 100 68 L 68 80 L 58 196 L 74 198 L 84 126 L 86 196 L 154 196 L 156 126 L 166 198 L 182 196 L 172 80 L 140 68 Z" fill="#FFFFFF" stroke="#D5C6B4" stroke-width="1.2"/><line x1="120" y1="74" x2="120" y2="190" stroke="#E5DDD2" stroke-width="1"/>` : ''}
+        ${!showVeste ? (() => {
+          const shirtHem = sc.bas === 'droit' ? 'L 154 198 L 86 198' : 'Q 120 207 86 196';
+          const shirtBody = `M 100 68 L 68 80 L 58 196 L 74 198 L 84 126 L 86 196 ${shirtHem === 'L 154 198 L 86 198' ? 'L 154 196' : 'Q 120 206 154 196'} L 156 126 L 166 198 L 182 196 L 172 80 L 140 68 Z`;
+          let sDet = '';
+          if (!isBack) {
+            // Col
+            if (sc.col === 'mao') {
+              sDet += `<path d="M 106 66 Q 120 62 134 66 L 134 74 Q 120 71 106 74 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
+            } else if (sc.col === 'italien') {
+              sDet += `<path d="M 104 66 L 120 75 L 136 66 L 142 75 L 120 77 L 98 75 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
+            } else if (sc.col === 'boutonne') {
+              sDet += `<path d="M 105 66 L 120 76 L 135 66 L 134 85 L 120 78 L 106 85 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/><circle cx="108" cy="82" r="1.3" fill="#BE6A3B"/><circle cx="132" cy="82" r="1.3" fill="#BE6A3B"/>`;
+            } else if (sc.col === 'casse') {
+              sDet += `<path d="M 106 66 L 120 73 L 134 66 L 137 74 L 129 73 L 120 75 L 111 73 L 103 74 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
+            } else {
+              sDet += `<path d="M 105 66 L 120 76 L 135 66 L 133 83 L 120 77 L 107 83 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
+            }
+            // Gorge
+            if (sc.gorge === 'americaine') {
+              sDet += `<rect x="116.5" y="76" width="7" height="118" fill="rgba(230,218,202,0.28)" stroke="#D5C6B4" stroke-width="0.9"/>`;
+            } else if (sc.gorge === 'cachee') {
+              sDet += `<rect x="116.5" y="76" width="7" height="118" fill="#FAF7F2" stroke="#D5C6B4" stroke-width="0.9"/>`;
+            } else {
+              sDet += `<line x1="120" y1="76" x2="120" y2="194" stroke="#DDD2C3" stroke-width="1"/>`;
+            }
+            if (sc.gorge !== 'cachee') {
+              sDet += [92,110,128,146,164,182].map((y) => `<circle cx="120" cy="${y}" r="1.5" fill="#C9B79F"/>`).join('');
+            }
+            // Poche poitrine
+            if (sc.poche === 'une') {
+              sDet += `<path d="M 131 102 H 146 V 117 L 138.5 121 L 131 117 Z" fill="rgba(230,218,202,0.22)" stroke="#BFA98E" stroke-width="1.1"/>`;
+            }
+            // Poignets
+            if (sc.poignets === 'mousquetaire') {
+              sDet += `<rect x="57" y="184" width="18" height="14" fill="#F8F4EE" stroke="#BE6A3B" stroke-width="1.1"/><rect x="64" y="189" width="4" height="3" fill="#BE6A3B"/><rect x="165" y="184" width="18" height="14" fill="#F8F4EE" stroke="#BE6A3B" stroke-width="1.1"/><rect x="172" y="189" width="4" height="3" fill="#BE6A3B"/>`;
+            } else {
+              sDet += `<line x1="58" y1="186" x2="75" y2="188" stroke="#CBBBA7" stroke-width="1"/><line x1="165" y1="188" x2="182" y2="186" stroke="#CBBBA7" stroke-width="1"/>`;
+            }
+          } else {
+            // Dos de chemise
+            sDet += `<line x1="82" y1="92" x2="158" y2="92" stroke="#D5C6B4" stroke-width="1"/>`;
+            if (sc.dos === 'lisse_pinces') {
+              sDet += `<line x1="103" y1="130" x2="103" y2="188" stroke="#C9B79F" stroke-width="1.1"/><line x1="137" y1="130" x2="137" y2="188" stroke="#C9B79F" stroke-width="1.1"/>`;
+            } else if (sc.dos === 'pli_central') {
+              sDet += `<line x1="118" y1="92" x2="118" y2="188" stroke="#C9B79F" stroke-width="1.1"/><line x1="122" y1="92" x2="122" y2="188" stroke="#C9B79F" stroke-width="1.1"/>`;
+            } else {
+              sDet += `<line x1="96" y1="92" x2="96" y2="188" stroke="#C9B79F" stroke-width="1.1"/><line x1="144" y1="92" x2="144" y2="188" stroke="#C9B79F" stroke-width="1.1"/>`;
+            }
+          }
+          return `<path d="${shirtBody}" fill="#FFFFFF" stroke="#D5C6B4" stroke-width="1.2"/>${sDet}`;
+        })() : ''}
         ${!showPant ? `<path d="M 88 194 L 152 194 L 154 374 L 128 374 L 120 250 L 112 374 L 86 374 Z" fill="#E9E1D6" stroke="#CBBBA7" stroke-width="1.1"/>` : ''}
         <path d="M 88 376 L 112 376 L 112 387 Q 98 392 84 386 Z" fill="#2E251F"/>
         <path d="M 128 376 L 152 376 L 156 386 Q 142 392 128 387 Z" fill="#2E251F"/>
@@ -1537,8 +1837,9 @@
       if (codeEl) codeEl.textContent = state.orderCode;
 
       const pieces = activePieces();
-      const reqList = MEASUREMENTS.filter((m) => pieces.includes(m.section) && (m.required || (state.garmentType === 'gilet' && m.section === 'gilet')));
-      const optList = MEASUREMENTS.filter((m) => pieces.includes(m.section) && !reqList.includes(m));
+      const measSections = [...new Set(pieces.map((p) => (p === 'chemise' ? 'veste' : p)))];
+      const reqList = MEASUREMENTS.filter((m) => measSections.includes(m.section) && (m.required || (state.garmentType === 'gilet' && m.section === 'gilet')));
+      const optList = MEASUREMENTS.filter((m) => measSections.includes(m.section) && !reqList.includes(m));
       const reqDone = reqList.filter((m) => isFilled(m.id)).length;
       const optDone = optList.filter((m) => isFilled(m.id)).length;
       const pct = reqList.length > 0 ? Math.round((reqDone / reqList.length) * 100) : 0;
@@ -1754,15 +2055,9 @@
           const isSel = state.selectedInspirationId === item.id;
           return `
             <div class="bg-white rounded-3xl overflow-hidden border transition-all flex flex-col ${isSel ? 'border-cognac ring-2 ring-cognac/20 shadow-soft' : 'border-sand hover:border-oat'}">
-              <div class="relative h-44 bg-espresso/90 overflow-hidden">
-                <img src="${item.img}" alt="${item.title}" loading="lazy"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  class="w-full h-full object-cover object-top" />
-                <div class="hidden w-full h-full items-center justify-center flex-col text-cream/80 p-4 text-center bg-gradient-to-br from-espresso to-cocoa">
-                  <span class="font-editorial text-2xl text-[#E3C69E]">MJ</span>
-                  <span class="text-xs mt-1">${item.title}</span>
-                </div>
-                <span class="absolute top-3 left-3 text-[10px] font-medium px-2.5 py-1 rounded-full bg-espresso/85 text-[#E3C69E] backdrop-blur-xs">${item.tag}</span>
+              <div class="relative h-52 bg-linen overflow-hidden">
+                ${renderInspirationPlateSVG(item.id)}
+                <span class="absolute top-3 left-3 text-[10px] font-medium px-2.5 py-1 rounded-full bg-espresso/90 text-[#E3C69E] backdrop-blur-xs shadow-xs">${item.tag}</span>
               </div>
               <div class="p-4 flex-1 flex flex-col justify-between">
                 <div>
@@ -1840,7 +2135,7 @@
         const pieceSubTabs = pieces.length > 1 ? `
           <div class="flex flex-wrap gap-2 mb-5">
             ${pieces.map((p) => {
-              const lbl = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : 'Gilet · 马夹';
+              const lbl = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : 'Gilet · 马夹';
               const act = state.configPieceTab === p;
               return `<button type="button" onclick="setConfigPieceTab('${p}')" class="px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                 act ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-stone border-sand hover:text-espresso'
@@ -2482,7 +2777,7 @@
         const delObj = DELIVERY_OPTIONS.find((d) => d.id === state.fabric.delivery) || DELIVERY_OPTIONS[0];
 
         const pieceDetailHtml = pieces.map((p) => {
-          const title = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : 'Gilet · 马夹';
+          const title = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : 'Gilet · 马夹';
           const items = (STYLE_OPTIONS[p] || []).filter((g) => !g.showIf || g.showIf(state)).map((g) => {
             const opt = getStyleOptionObj(p, g.key);
             return `<div class="flex justify-between gap-2 text-xs py-1 border-b border-sand/50 last:border-0"><span class="text-stone">${g.title}</span><span class="font-medium text-espresso text-right">${opt ? opt.label : '—'}</span></div>`;
