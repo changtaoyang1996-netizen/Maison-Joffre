@@ -168,14 +168,14 @@
 
   <!-- En-tête flottant -->
   <header class="sticky top-0 z-30 bg-cream/94 backdrop-blur-md border-b border-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="setSection('projet')">
-        <div class="w-10 h-10 rounded-full bg-espresso text-cream flex items-center justify-center shrink-0 shadow-card">
-          <span class="font-editorial text-lg font-semibold text-[#E3C69E] tracking-wider">DY</span>
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer" onclick="setSection('projet')">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-espresso text-cream flex items-center justify-center shrink-0 shadow-card">
+          <span class="font-editorial text-base sm:text-lg font-semibold text-[#E3C69E] tracking-wider">DY</span>
         </div>
-        <div class="truncate">
+        <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-editorial text-2xl font-semibold text-espresso tracking-wide leading-none truncate">
+            <h1 class="font-editorial text-xl sm:text-2xl font-semibold text-espresso tracking-wide leading-none whitespace-nowrap">
               Allure D’Yci
             </h1>
             <span id="header-order-code" class="hidden sm:inline-block text-[10px] font-num font-semibold tracking-wider px-2.5 py-0.5 rounded-full bg-linen border border-sand text-cocoa"></span>
@@ -188,14 +188,14 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="openExportModal()"
-          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-cognac hover:bg-cognac-hover text-cream font-medium text-xs sm:text-sm transition-all shadow-card cursor-pointer">
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-cognac hover:bg-cognac-hover text-cream font-medium text-xs sm:text-sm transition-all shadow-card cursor-pointer whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
             <line x1="12" y1="18" x2="12" y2="12"/>
             <polyline points="9 15 12 18 15 15"/>
           </svg>
-          <span>Dossier PDF &amp; Contact</span>
+          <span>Dossier PDF<span class="hidden sm:inline"> &amp; Contact</span></span>
         </button>
       </div>
     </div>
@@ -2364,82 +2364,104 @@
                 Nos secrets d’allure, partagés sur mesure
               </h2>
               <p class="text-sm text-cream/90 leading-relaxed font-light">
-                Imaginé par Victor D. &amp; Changtao Y., partagé en cercle intime. À force de recevoir les compliments de notre entourage au quotidien et d’aider nos amis à faire réaliser leurs pièces auprès de notre maître tailleur shanghaïen et de notre atelier de cachemire, nous ouvrons aujourd’hui ce coin de partage : liberté créative totale sur photo et qualité surprenante garantie.
+                Imaginé par Victor <strong class="text-[#E3C69E] font-semibold">D</strong>. &amp; Changtao <strong class="text-[#E3C69E] font-semibold">Y</strong>., partagé en <strong class="text-[#E3C69E] font-semibold">c</strong>ercle <strong class="text-[#E3C69E] font-semibold">i</strong>ntime. À force de recevoir les compliments de notre entourage au quotidien et d’aider nos amis à faire réaliser leurs pièces auprès de notre maître tailleur shanghaïen et de notre atelier de cachemire, nous ouvrons aujourd’hui ce coin de partage : liberté créative totale sur photo et qualité surprenante garantie.
               </p>
             </div>
           </div>
 
-          <!-- Nos Deux Ateliers de Confiance -->
-          <section class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-            <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-6 shadow-card flex flex-col justify-between h-full">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Univers 01 · Couture</span>
-                  <span class="text-[11px] font-cn text-vicuna">上海高定裁缝</span>
-                </div>
-                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier Tailleur Sur Mesure</h2>
-                <p class="text-xs text-stone mt-2 leading-relaxed">
-                  Un maître couturier d’une maîtrise rare : costumes structurés, manteaux, robes de soirée, ensembles élégants ou pièces de créateur homme &amp; femme. Montrez une photo, tout est réalisable.
-                </p>
-              </div>
-              <div class="mt-5 pt-3.5 border-t border-sand/70 flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Costumes 2 &amp; 3 pièces</span>
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Manteaux &amp; Robes de soirée</span>
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Création Libre sur photo</span>
-              </div>
-            </div>
-
-            <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-6 shadow-card flex flex-col justify-between h-full">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-[10px] uppercase tracking-[0.2em] text-vicuna font-semibold">Univers 02 · Maille</span>
-                  <span class="text-[11px] font-cn text-vicuna">100% 顶级羊绒定制</span>
-                </div>
-                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier 100 % Cachemire</h2>
-                <p class="text-xs text-stone mt-2 leading-relaxed">
-                  Cachemire de première qualité en sourcing direct de Mongolie-Intérieure, tricoté en 2, 4 ou 6 fils au tarif transparent de 0,30 €/g. Repères pull : ~250–350 g (2 fils), ~400–550 g (4 fils), ~600–750 g (6 fils).
-                </p>
-              </div>
-              <div class="mt-5 pt-3.5 border-t border-sand/70 flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Mongolie-Intérieure · 0,30 €/g</span>
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">2 · 4 · 6 fils</span>
-                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Pulls, Joggings &amp; Plaids</span>
-              </div>
-            </div>
-          </section>
-
           <!-- Fresque Collection Privée -->
           ${renderFresqueCollectionCard()}
 
-          <!-- Sélection du projet : Tailleur ou 100 % Cachemire -->
-          <section class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6 shadow-soft space-y-5">
+          <!-- Nos Deux Ateliers de Confiance (Sélecteur interactif d'univers) -->
+          <section class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Étape 1 · Choisissez votre univers</span>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Tailleur Sur Mesure ou 100 % Cachemire ?</h2>
+              </div>
+              <span class="text-xs text-stone">Cliquez sur un univers pour afficher les pièces</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+              <button type="button" onclick="selectUniverse('tailleur')"
+                class="text-left rounded-3xl p-6 transition-all flex flex-col justify-between h-full cursor-pointer ${
+                  !isCachemire()
+                    ? 'bg-cream border-2 border-espresso ring-4 ring-cognac/15 shadow-soft'
+                    : 'bg-cream/90 border border-sand hover:border-cognac/60 shadow-card opacity-90 hover:opacity-100'
+                }">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Univers 01 · Couture</span>
+                    <span class="text-[11px] font-cn text-vicuna">上海高定裁缝</span>
+                  </div>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier Tailleur Sur Mesure</h3>
+                  <p class="text-xs text-stone mt-2 leading-relaxed">
+                    Un maître couturier d’une maîtrise rare : costumes structurés, manteaux, robes de soirée, ensembles élégants ou pièces de créateur homme &amp; femme. Montrez une photo, tout est réalisable.
+                  </p>
+                </div>
+                <div class="mt-5 pt-3.5 border-t border-sand/70 flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Costumes 2 &amp; 3 pièces</span>
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Manteaux &amp; Robes</span>
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Création Libre</span>
+                  </div>
+                  <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${
+                    !isCachemire() ? 'bg-espresso text-[#E3C69E]' : 'bg-linen text-stone'
+                  }">${!isCachemire() ? 'Sélectionné ✓' : 'Choisir →'}</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectUniverse('cachemire')"
+                class="text-left rounded-3xl p-6 transition-all flex flex-col justify-between h-full cursor-pointer ${
+                  isCachemire()
+                    ? 'bg-cream border-2 border-espresso ring-4 ring-cognac/15 shadow-soft'
+                    : 'bg-cream/90 border border-sand hover:border-cognac/60 shadow-card opacity-90 hover:opacity-100'
+                }">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-vicuna font-semibold">Univers 02 · Maille</span>
+                    <span class="text-[11px] font-cn text-vicuna">100% 顶级羊绒定制</span>
+                  </div>
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier 100 % Cachemire</h3>
+                  <p class="text-xs text-stone mt-2 leading-relaxed">
+                    Cachemire de première qualité en sourcing direct de Mongolie-Intérieure, tricoté en 2, 4 ou 6 fils au tarif transparent de 0,30 €/g. Repères pull : ~250–350 g (2 fils), ~400–550 g (4 fils), ~600–750 g (6 fils).
+                  </p>
+                </div>
+                <div class="mt-5 pt-3.5 border-t border-sand/70 flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">0,30 €/g</span>
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">2 · 4 · 6 fils</span>
+                    <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Pulls, Joggings &amp; Plaids</span>
+                  </div>
+                  <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${
+                    isCachemire() ? 'bg-espresso text-[#E3C69E]' : 'bg-linen text-stone'
+                  }">${isCachemire() ? 'Sélectionné ✓' : 'Choisir →'}</span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Sélection de la pièce selon l'univers choisi -->
+          <section id="piece-selector-section" class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6 shadow-soft space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Étape 1 · Votre Pièce</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">
+                  ${isCachemire() ? 'Univers 02 · Atelier 100 % Cachemire' : 'Univers 01 · Atelier Tailleur Sur Mesure'}
+                </span>
                 <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Que souhaitez-vous faire réaliser ?</h3>
               </div>
               <span class="text-xs text-stone">Vestiaire Homme &amp; Femme · 100 % sur mesure</span>
             </div>
 
-            <div class="space-y-2.5">
-              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-vicuna">
-                <span>Atelier Tailleur · Couture</span>
-                <span class="h-px flex-1 bg-sand"></span>
-              </div>
+            ${!isCachemire() ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 ${tailleurGarments.map(renderGarmentCard).join('')}
               </div>
-            </div>
-
-            <div class="space-y-2.5 pt-1">
-              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-cognac">
-                <span>Atelier 100 % Cachemire · Maille Sur Mesure</span>
-                <span class="h-px flex-1 bg-sand"></span>
-              </div>
+            ` : `
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 ${cachemireGarments.map(renderGarmentCard).join('')}
               </div>
-            </div>
+            `}
           </section>
 
           <!-- Choix du mode de parcours + CTA -->
@@ -4655,6 +4677,18 @@
      * =========================================================================
      */
     function selectFlowMode(mode) { state.flowMode = mode; saveState(); render(); }
+    function selectUniverse(universe) {
+      if (universe === 'cachemire' && !isCachemire()) {
+        selectGarmentType('cachemire_pull');
+      } else if (universe === 'tailleur' && isCachemire()) {
+        selectGarmentType('2pieces');
+      }
+      setTimeout(() => {
+        const el = document.getElementById('piece-selector-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+
     function selectGarmentType(type) {
       state.garmentType = type;
       if (type === 'creation_libre') {
