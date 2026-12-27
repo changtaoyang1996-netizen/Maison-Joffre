@@ -437,7 +437,7 @@
         <section class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand shadow-soft p-5 sm:p-6">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
             <div>
-              <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">100 % Sur Mesure · Création Libre &amp; Sans Limite</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">100 % Sur Mesure · Création Libre</span>
               <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">
                 Ma Collection Privée
               </h3>
@@ -2241,8 +2241,7 @@
       const codeEl = document.getElementById('header-order-code');
       if (codeEl) codeEl.textContent = state.orderCode;
 
-      const pieces = activePieces();
-      const measSections = [...new Set(pieces.map((p) => (p === 'chemise' ? 'veste' : p)))];
+      const measSections = activeMeasureSections();
       const reqList = MEASUREMENTS.filter((m) => measSections.includes(m.section) && (m.required || (state.garmentType === 'gilet' && m.section === 'gilet')));
       const optList = MEASUREMENTS.filter((m) => measSections.includes(m.section) && !reqList.includes(m));
       const reqDone = reqList.filter((m) => isFilled(m.id)).length;
@@ -2251,7 +2250,7 @@
 
       document.getElementById('global-progress-bar').style.width = `${pct}%`;
       document.getElementById('progress-label').textContent = `${getGarmentObj().label} · ${reqDone} / ${reqList.length} mesures requises (${pct} %)`;
-      document.getElementById('progress-optional').textContent = optDone > 0 ? `+ ${optDone} optionnelle${optDone > 1 ? 's' : ''}` : `Code ${state.orderCode}`;
+      document.getElementById('progress-optional').textContent = optDone > 0 ? `+ ${optDone} optionnelle${optDone > 1 ? 's' : ''}` : '';
 
       const steps = getNavSteps();
       if (!steps.some((s) => s.id === state.section)) {
@@ -2357,8 +2356,6 @@
             <div class="relative z-10 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2 mb-3">
                 <span class="text-[11px] uppercase tracking-[0.22em] text-[#E3C69E] font-medium">Allure D’Yci · Paris — Shanghai</span>
-                <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-cream/15 border border-cream/25 text-cream">Homme &amp; Femme</span>
-                <span class="text-[10px] font-num px-2.5 py-0.5 rounded-full bg-cream/10 border border-cream/20 text-[#E3C69E]">Dossier ${state.orderCode}</span>
               </div>
               <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mb-3 leading-tight">
                 Nos secrets d’allure, partagés sur mesure
@@ -3645,7 +3642,8 @@
       })() : '';
 
       const renderGroupTable = (secKey) => {
-        const meta = { veste: ['Veste', '上衣'], pantalon: ['Pantalon', '西裤'], gilet: ['Gilet', '马夹'] }[secKey];
+        const meta = { veste: ['Veste / Haut', '上衣'], pantalon: ['Pantalon / Bas', '西裤'], gilet: ['Gilet', '马夹'] }[secKey];
+        if (!meta) return '';
         const items = MEASUREMENTS.filter((m) => m.section === secKey);
         const rows = items.map((m) => {
           const val = state.measurements[m.id];
@@ -3727,7 +3725,7 @@
           ${styleSummaryBlock}
 
           <div class="space-y-5">
-            ${pieces.map(renderGroupTable).join('')}
+            ${activeMeasureSections().map(renderGroupTable).join('')}
           </div>
         </div>
       `;
