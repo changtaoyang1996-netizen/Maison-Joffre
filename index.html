@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maison Joffre — Paris · Shanghai | Atelier Sur Mesure</title>
+  <title>Allure D’Yci — Paris · Shanghai | Tailleur &amp; 100 % Cachemire Sur Mesure</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -171,17 +171,17 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="setSection('projet')">
         <div class="w-10 h-10 rounded-full bg-espresso text-cream flex items-center justify-center shrink-0 shadow-card">
-          <span class="font-editorial text-lg font-semibold text-[#E3C69E] tracking-wider">MJ</span>
+          <span class="font-editorial text-lg font-semibold text-[#E3C69E] tracking-wider">DY</span>
         </div>
         <div class="truncate">
           <div class="flex items-center gap-2">
             <h1 class="font-editorial text-2xl font-semibold text-espresso tracking-wide leading-none truncate">
-              Maison Joffre
+              Allure D’Yci
             </h1>
             <span id="header-order-code" class="hidden sm:inline-block text-[10px] font-num font-semibold tracking-wider px-2.5 py-0.5 rounded-full bg-linen border border-sand text-cocoa"></span>
           </div>
           <p class="text-[11px] text-stone tracking-wide mt-0.5 hidden sm:block">
-            Paris · Shanghai — Atelier Sur Mesure
+            Paris · Shanghai — Tailleur &amp; Cachemire Sur Mesure · Homme &amp; Femme
           </p>
         </div>
       </div>
@@ -268,7 +268,7 @@
       </div>
 
       <p class="text-[11px] text-stone text-center leading-relaxed mb-5 px-2">
-        Pour contacter nos fondateurs <strong class="text-espresso">Victor et Changtao</strong>, cliquez ci-dessus puis glissez simplement le PDF téléchargé dans la fenêtre Gmail qui s’ouvre.
+        Pour envoyer votre dossier à <strong class="text-espresso">Victor D. &amp; Changtao Y.</strong>, cliquez ci-dessus puis glissez simplement le PDF téléchargé dans la fenêtre Gmail qui s’ouvre.
       </p>
 
       <div class="flex items-center justify-between pt-4 border-t border-sand text-xs">
@@ -358,16 +358,19 @@
   <script>
     /**
      * =========================================================================
-     * MAISON JOFFRE — CONFIGURATION SARTORIALE, TISSUS, MESURES & DOSSIER PDF
+     * ALLURE D’YCI — CONFIGURATION SARTORIALE & CACHEMIRE, TISSUS, MESURES & DOSSIER PDF
      * =========================================================================
      */
-    const STORAGE_KEY = 'maison_joffre_atelier_v1';
+    const STORAGE_KEY = 'allure_dyci_atelier_v1';
     const TARGET_EMAILS = ['changtao.yang1996@gmail.com', 'victordevillaire@gmail.com'];
     const TARGET_EMAIL = TARGET_EMAILS.join(',');
     const MAX_PHOTOS_STANDARD = 5;
     const MAX_PHOTOS_LIBRE = 10;
+    function isCachemire() {
+      return state && state.garmentType && state.garmentType.startsWith('cachemire_');
+    }
     function isCreationLibre() {
-      return state && state.garmentType === 'creation_libre';
+      return state && (state.garmentType === 'creation_libre' || isCachemire());
     }
     function getMaxPhotos() {
       return isCreationLibre() ? MAX_PHOTOS_LIBRE : MAX_PHOTOS_STANDARD;
@@ -380,22 +383,25 @@
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let rand = '';
       for (let i = 0; i < 4; i++) rand += chars[Math.floor(Math.random() * chars.length)];
-      return `MJ-${yy}${mm}-${rand}`;
+      return `DY-${yy}${mm}-${rand}`;
     }
 
     const GARMENT_TYPES = [
-      { id: '2pieces', label: 'Costume 2 Pièces', cn: '两件套西装', desc: 'Veste + Pantalon', pieces: ['veste', 'pantalon'] },
-      { id: '3pieces', label: 'Costume 3 Pièces', cn: '三件套西装', desc: 'Veste + Pantalon + Gilet', pieces: ['veste', 'pantalon', 'gilet'] },
-      { id: '2pieces_chemise', label: 'Costume 2 Pièces + Chemise', cn: '两件套西装 + 衬衫', desc: 'Veste + Pantalon + Chemise', pieces: ['veste', 'pantalon', 'chemise'] },
-      { id: 'veste',   label: 'Veste / Blazer seul', cn: '单西上衣', desc: 'Veste structurée ou sport', pieces: ['veste'] },
-      { id: 'pantalon',label: 'Pantalon seul', cn: '单西裤', desc: 'Pantalon sartorial sur mesure', pieces: ['pantalon'] },
-      { id: 'chemise', label: 'Chemise sur mesure', cn: '定制衬衫', desc: 'Col, poignets, gorge & coupe', pieces: ['chemise'] },
-      { id: 'creation_libre', label: 'Création Libre', cn: '自由定制 / 来图定制', desc: 'Manteau, pièce de créateur ou projet 100 % libre (jusqu’à 10 photos)', pieces: ['veste', 'pantalon'] },
+      { id: '2pieces', universe: 'tailleur', label: 'Costume 2 Pièces', cn: '两件套西装', desc: 'Veste + Pantalon · Homme & Femme', pieces: ['veste', 'pantalon'], measureSections: ['veste', 'pantalon'] },
+      { id: '3pieces', universe: 'tailleur', label: 'Costume 3 Pièces', cn: '三件套西装', desc: 'Veste + Pantalon + Gilet', pieces: ['veste', 'pantalon', 'gilet'], measureSections: ['veste', 'pantalon', 'gilet'] },
+      { id: '2pieces_chemise', universe: 'tailleur', label: 'Costume 2 Pièces + Chemise', cn: '两件套西装 + 衬衫', desc: 'Veste + Pantalon + Chemise', pieces: ['veste', 'pantalon', 'chemise'], measureSections: ['veste', 'pantalon'] },
+      { id: 'veste',   universe: 'tailleur', label: 'Veste / Blazer / Manteau', cn: '单西 / 大衣', desc: 'Coupe structurée, souple ou manteau', pieces: ['veste'], measureSections: ['veste'] },
+      { id: 'pantalon',universe: 'tailleur', label: 'Pantalon seul', cn: '单西裤', desc: 'Pantalon sartorial sur mesure', pieces: ['pantalon'], measureSections: ['pantalon'] },
+      { id: 'chemise', universe: 'tailleur', label: 'Chemise sur mesure', cn: '定制衬衫', desc: 'Col, poignets, gorge & coupe', pieces: ['chemise'], measureSections: ['veste'] },
+      { id: 'creation_libre', universe: 'tailleur', label: 'Création Libre Tailleur', cn: '自由定制 / 来图定制', desc: 'Robe, manteau, col Mao ou pièce de créateur sur photo (jusqu’à 10 photos)', pieces: ['veste', 'pantalon'], measureSections: ['veste', 'pantalon'] },
+      { id: 'cachemire_pull', universe: 'cachemire', label: 'Pull / Cardigan 100 % Cachemire', cn: '100%羊绒衫 / 开衫定制', desc: 'Col rond, col roulé, cardigan ou polo · Épaisseur, maille & motif libres', pieces: ['cachemire'], measureSections: ['veste'] },
+      { id: 'cachemire_jogging', universe: 'cachemire', label: 'Jogging / Ensemble Cachemire', cn: '100%羊绒卫裤 / 套装', desc: 'Pantalon maille ou ensemble homewear / voyage 100 % cachemire', pieces: ['cachemire'], measureSections: ['veste', 'pantalon'] },
+      { id: 'cachemire_plaid', universe: 'cachemire', label: 'Plaid Design / Écharpe Cachemire', cn: '100%羊绒毯 / 围巾定制', desc: 'Plaid d’intérieur sur mesure, châle ou écharpe (dimensions & motif libres)', pieces: ['cachemire'], measureSections: [] },
     ];
 
     const PROCESS_STEPS = [
       { n: '01', title: 'Style & Tissus', desc: 'Photos d’inspiration ou configurateur modulable + matières.' },
-      { n: '02', title: 'Mesures & Contact', desc: 'Relevé guidé en cm et envoi du dossier à Victor & Changtao.' },
+      { n: '02', title: 'Mesures & Contact', desc: 'Relevé guidé en cm et envoi du dossier à Victor D. & Changtao Y.' },
       { n: '03', title: 'Étoffes & Devis', desc: 'Proposition de liasses réelles et chiffrage personnalisé.' },
       { n: '04', title: 'Confection', desc: 'Fabrication artisanale en atelier (environ 1 à 2 semaines).' },
       { n: '05', title: 'Livraison', desc: 'Express 5–10 j ouvrés ou Classique 10–15 j ouvrés.' },
@@ -445,7 +451,7 @@
           </div>
 
           <div class="relative rounded-2xl overflow-hidden border border-sand bg-[#F6F2EA] shadow-card">
-            <img src="${FRESQUE_IMAGE_DATA}" alt="Fresque des 13 réalisations Maison Joffre" class="w-full h-auto block select-none" />
+            <img src="${FRESQUE_IMAGE_DATA}" alt="Fresque de la collection privée Allure D’Yci" class="w-full h-auto block select-none" />
             <div class="absolute inset-0">
               ${hotspots}
             </div>
@@ -814,6 +820,55 @@
           ]
         },
       ],
+      cachemire: [
+        {
+          key: 'typePiece', title: 'Type de pièce 100 % Cachemire', cn: '羊绒款式',
+          options: [
+            { value: 'pull_rond', label: 'Pull col rond', cn: '圆领羊绒衫', desc: 'Intemporel, col simple ou bord-côte épais.' },
+            { value: 'col_roule', label: 'Pull col roulé / cheminée', cn: '高领/半高领羊绒衫', desc: 'Chaleur enveloppante, allure parisienne.' },
+            { value: 'cardigan', label: 'Cardigan / Gilet boutonné', cn: '羊绒开衫', desc: 'Boutonnage corne ou nacre, poches plaquées.' },
+            { value: 'polo_maille', label: 'Polo ou col V maille', cn: '针织Polo/V领', desc: 'Chic décontracté, superbe seul ou sous veste.' },
+            { value: 'jogging_ensemble', label: 'Jogging / Ensemble maille', cn: '羊绒卫裤/套装', desc: 'Confort absolu de voyage ou d’intérieur.' },
+            { value: 'plaid_design', label: 'Plaid design / Écharpe', cn: '设计感羊绒毯/围巾', desc: 'Pièce déco ou accessoire aux dimensions libres.' },
+          ]
+        },
+        {
+          key: 'epaisseur', title: 'Épaisseur (nombre de fils · 0,30 €/g)', cn: '厚度 / 股数 (0.3欧/克)',
+          options: [
+            { value: '2fils', label: '2 fils — Fin & souple', cn: '2股轻薄款', desc: 'Idéal mi-saison ou sous une veste. Pull ~250–350 g.' },
+            { value: '4fils', label: '4 fils — Épais', cn: '4股加厚款', desc: 'Main dense, gonflant remarquable pour l’hiver. Pull ~400–550 g.' },
+            { value: '6fils', label: '6 fils — Ultra-épais / Plaid', cn: '6股重磅/盖毯', desc: 'Chaleur exceptionnelle, maille architecturale ou plaid. Pull ~600–750 g.' },
+          ]
+        },
+        {
+          key: 'maille', title: 'Type de tricot / Maille', cn: '针法与织法',
+          options: [
+            { value: 'jersey', label: 'Jersey fin (lisse)', cn: '平针光面', desc: 'Surface douce, sobre et veloutée.' },
+            { value: 'cotes_anglaises', label: 'Côtes anglaises', cn: '元宝针/罗纹', desc: 'Relief vertical souple, très chaleureux.' },
+            { value: 'torsades', label: 'Torsades / Maille irlandaise', cn: '麻花绞花针', desc: 'Texturé, riche et sculptural.' },
+            { value: 'point_riz', label: 'Point de riz / Maille perlée', cn: '珍珠针/芝麻针', desc: 'Grain subtil et contemporain.' },
+            { value: 'selon_photo', label: 'Selon photo d’inspiration', cn: '按来图织法', desc: 'Notre atelier reproduit exactement votre modèle.' },
+          ]
+        },
+        {
+          key: 'coupe', title: 'Coupe & Volume', cn: '版型廓形',
+          options: [
+            { value: 'ajustee', label: 'Ajustée / Près du corps', cn: '修身版型', desc: 'Parfait pour superposer sous un blazer.' },
+            { value: 'droite', label: 'Droite classique', cn: '标准直筒', desc: 'Équilibre naturel aux épaules et à la taille.' },
+            { value: 'relaxed', label: 'Ample / Relaxed', cn: '宽松慵懒风', desc: 'Tombé fluide et moderne, épaules légèrement tombantes.' },
+            { value: 'oversize', label: 'Oversize / Dimensions libres', cn: '廓形/自定义尺寸', desc: 'Volume affirmé ou dimensions exactes (ex. plaid).' },
+          ]
+        },
+        {
+          key: 'motif', title: 'Motif & Travail des couleurs', cn: '花型与配色',
+          options: [
+            { value: 'uni', label: 'Uni pur', cn: '纯色', desc: 'Met en valeur la pureté de la fibre cachemire.' },
+            { value: 'chine', label: 'Chiné / Moucheté', cn: '混色/花纱', desc: 'Nuances profondes et subtiles.' },
+            { value: 'rayures', label: 'Rayures / Marinière', cn: '条纹', desc: 'Fines ou larges, placement libre.' },
+            { value: 'jacquard', label: 'Jacquard / Motif design', cn: '提花/设计图案', desc: 'Motifs graphiques, géométriques ou sur photo.' },
+          ]
+        },
+      ],
     };
 
     const FABRIC_RENDERS = [
@@ -1016,6 +1071,7 @@
       configPieceTab: 'veste',
       mannequinView: 'front',
       mannequinFocus: true,
+      showClassicLibrary: false,
       viewMode: 'guided',
       showOptional: { veste: false, pantalon: false },
       activeStep: { veste: 'cou', pantalon: 'taille_pantalon', gilet: 'gilet_longueur' },
@@ -1040,6 +1096,10 @@
           col: 'francais', poignets: 'biseaute', gorge: 'simple',
           poche: 'sans', dos: 'lisse_pinces', bas: 'arrondi',
           monogramme: false, monogrammeTexte: '',
+        },
+        cachemire: {
+          typePiece: 'pull_rond', epaisseur: '4fils', maille: 'jersey',
+          coupe: 'droite', motif: 'uni',
         },
         notesStyle: '',
       },
@@ -1080,6 +1140,7 @@
             pantalon: { ...defaultState.style.pantalon, ...(parsed.style?.pantalon || {}) },
             gilet: { ...defaultState.style.gilet, ...(parsed.style?.gilet || {}) },
             chemise: { ...defaultState.style.chemise, ...(parsed.style?.chemise || {}) },
+            cachemire: { ...defaultState.style.cachemire, ...(parsed.style?.cachemire || {}) },
           },
           fabric: { ...defaultState.fabric, ...(parsed.fabric || {}) },
           profile: { ...defaultState.profile, ...(parsed.profile || {}) },
@@ -1108,30 +1169,39 @@
       return getGarmentObj().pieces;
     }
 
+    function activeMeasureSections() {
+      const g = getGarmentObj();
+      return g.measureSections !== undefined ? g.measureSections : g.pieces;
+    }
+
     function hasPiece(p) {
       return activePieces().includes(p);
     }
 
+    function hasMeasureSection(s) {
+      return activeMeasureSections().includes(s);
+    }
+
     function getNavSteps() {
       const steps = [
-        { id: 'projet', title: 'Projet & Parcours', sub: getGarmentObj().label, mobile: 'Projet' },
+        { id: 'projet', title: 'L’Atelier & Projet', sub: getGarmentObj().label, mobile: 'Projet' },
       ];
       if (state.flowMode === 'full') {
-        steps.push({ id: 'modele', title: 'Modèle & Coupe', sub: state.inspirationPhotos.length ? `${state.inspirationPhotos.length} photo(s) · Détails` : 'Inspirations & Détails', mobile: 'Modèle' });
-        steps.push({ id: 'tissus', title: 'Tissus & Rendu', sub: getFabricLabelShort(), mobile: 'Tissus' });
+        steps.push({ id: 'modele', title: isCachemire() ? 'Maille & Inspirations' : 'Modèle & Coupe', sub: state.inspirationPhotos.length ? `${state.inspirationPhotos.length} photo(s) · Détails` : 'Inspirations & Détails', mobile: isCachemire() ? 'Maille' : 'Modèle' });
+        steps.push({ id: 'tissus', title: isCachemire() ? 'Teinte & Livraison' : 'Tissus & Rendu', sub: isCachemire() ? '100 % Cachemire' : getFabricLabelShort(), mobile: isCachemire() ? 'Teinte' : 'Tissus' });
       }
       steps.push({ id: 'profil', title: 'Fiche Client', sub: 'Profil & morphologie', mobile: 'Profil' });
-      if (hasPiece('veste') || hasPiece('chemise')) {
+      if (hasMeasureSection('veste')) {
         const vReq = MEASUREMENTS.filter((m) => m.section === 'veste' && m.required);
         const vDone = vReq.filter((m) => isFilled(m.id)).length;
-        const mTitle = hasPiece('veste') && hasPiece('chemise') ? 'Mesures Veste & Chemise' : hasPiece('chemise') ? 'Mesures Chemise (Corps)' : 'Mesures Veste';
-        const mMob = hasPiece('veste') ? 'Veste' : 'Chemise';
+        const mTitle = isCachemire() ? 'Mesures Haut (Maille)' : (hasPiece('veste') && hasPiece('chemise') ? 'Mesures Veste & Chemise' : hasPiece('chemise') ? 'Mesures Chemise (Corps)' : 'Mesures Veste');
+        const mMob = isCachemire() ? 'Haut' : (hasPiece('veste') ? 'Veste' : 'Chemise');
         steps.push({ id: 'veste', title: mTitle, sub: `${vDone} / ${vReq.length} obligatoires`, mobile: mMob });
       }
-      if (hasPiece('pantalon')) {
+      if (hasMeasureSection('pantalon')) {
         const pReq = MEASUREMENTS.filter((m) => m.section === 'pantalon' && m.required);
         const pDone = pReq.filter((m) => isFilled(m.id)).length;
-        steps.push({ id: 'pantalon', title: 'Mesures Pantalon', sub: `${pDone} / ${pReq.length} obligatoires`, mobile: 'Pantalon' });
+        steps.push({ id: 'pantalon', title: isCachemire() ? 'Mesures Bas (Jogging)' : 'Mesures Pantalon', sub: `${pDone} / ${pReq.length} obligatoires`, mobile: isCachemire() ? 'Bas' : 'Pantalon' });
       }
       if (hasPiece('gilet')) {
         const gAll = MEASUREMENTS.filter((m) => m.section === 'gilet');
@@ -1558,6 +1628,208 @@
       const activeTab = state.configPieceTab || 'veste';
       const isFocus = state.mannequinFocus !== false;
 
+      // Motif SVG dynamique superposé à la couleur choisie
+      let patOverlay = '';
+      if (pat === 'rayures') {
+        patOverlay = `<pattern id="mjPat" width="10" height="10" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="10" stroke="rgba(255,255,255,0.28)" stroke-width="1"/></pattern>`;
+      } else if (pat === 'prince_galles') {
+        patOverlay = `<pattern id="mjPat" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 4 H16 M0 12 H16 M4 0 V16 M12 0 V16" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/><path d="M0 8 H16 M8 0 V16" stroke="rgba(0,0,0,0.22)" stroke-width="1"/></pattern>`;
+      } else if (pat === 'fenetre') {
+        patOverlay = `<pattern id="mjPat" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 H18 M0 0 V18" fill="none" stroke="rgba(227,198,158,0.34)" stroke-width="1"/></pattern>`;
+      } else if (pat === 'chevrons') {
+        patOverlay = `<pattern id="mjPat" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0 L12 6 M0 12 L6 6 L12 12" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/></pattern>`;
+      } else if (pat === 'pied_poule') {
+        patOverlay = `<pattern id="mjPat" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="5" height="5" fill="rgba(255,255,255,0.18)"/><rect x="5" y="5" width="5" height="5" fill="rgba(0,0,0,0.18)"/></pattern>`;
+      } else if (pat === 'faux_uni') {
+        patOverlay = `<pattern id="mjPat" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.7" fill="rgba(255,255,255,0.16)"/></pattern>`;
+      }
+
+      const defsBlock = `
+        <defs>
+          <linearGradient id="mj3dShade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(0,0,0,0.26)"/>
+            <stop offset="28%" stop-color="rgba(255,255,255,0.12)"/>
+            <stop offset="55%" stop-color="rgba(255,255,255,0.02)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+          </linearGradient>
+          <radialGradient id="mjNeckWood" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#D7B284"/>
+            <stop offset="100%" stop-color="#5E432C"/>
+          </radialGradient>
+          ${patOverlay}
+        </defs>
+      `;
+
+      const fabricFill = (pathD, extraAttrs = '') => `
+        <path d="${pathD}" fill="${baseColor}" ${extraAttrs}/>
+        ${patOverlay ? `<path d="${pathD}" fill="url(#mjPat)" ${extraAttrs}/>` : ''}
+        <path d="${pathD}" fill="url(#mj3dShade)" ${extraAttrs}/>
+      `;
+
+      const quickColors = FABRIC_COLORS.slice(0, 7).map((c) => `
+        <button type="button" onclick="updateFabric('color', '${c.id}')" title="${c.label}"
+          class="w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${state.fabric.color === c.id ? 'border-cognac scale-115 shadow-sm' : 'border-white/80 hover:scale-105'}"
+          style="background:${c.hex}"></button>
+      `).join('');
+
+      // --- CAS 100 % CACHEMIRE : SILHOUETTE DYNAMIQUE SELON TYPE, ÉPAISSEUR, MAILLE, COUPE & MOTIF ---
+      if (isCachemire() || activeTab === 'cachemire') {
+        const scash = state.style.cachemire || defaultState.style.cachemire;
+        const tp = scash.typePiece || 'pull_rond';
+        const ep = scash.epaisseur || '4fils';
+        const ml = scash.maille || 'jersey';
+        const cp = scash.coupe || 'droite';
+        const mt = scash.motif || 'uni';
+
+        const strokeW = ep === '6fils' ? 2.4 : ep === '4fils' ? 1.7 : 1.1;
+        const widthDelta = cp === 'oversize' ? 12 : cp === 'ajustee' ? -7 : 0;
+
+        let cashPat = '';
+        if (mt === 'rayures') {
+          cashPat = `<pattern id="cmPat" width="12" height="12" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="12" y2="4" stroke="rgba(255,255,255,0.34)" stroke-width="2"/><line x1="0" y1="10" x2="12" y2="10" stroke="rgba(0,0,0,0.18)" stroke-width="1.2"/></pattern>`;
+        } else if (mt === 'jacquard_nordique') {
+          cashPat = `<pattern id="cmPat" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="4" height="4" fill="#E3C69E" opacity="0.65"/><rect x="8" y="8" width="4" height="4" fill="#FFFFFF" opacity="0.55"/><line x1="0" y1="7" x2="14" y2="7" stroke="rgba(255,255,255,0.22)" stroke-width="1"/></pattern>`;
+        } else if (mt === 'bicolore') {
+          cashPat = `<pattern id="cmPat" width="240" height="408" patternUnits="userSpaceOnUse"><rect x="0" y="310" width="240" height="98" fill="rgba(46,37,31,0.32)"/></pattern>`;
+        } else if (mt === 'chiné') {
+          cashPat = `<pattern id="cmPat" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r="0.9" fill="rgba(255,255,255,0.28)"/><circle cx="4.5" cy="4.8" r="0.8" fill="rgba(0,0,0,0.22)"/></pattern>`;
+        } else if (ml === 'cotes_anglaises') {
+          cashPat = `<pattern id="cmPat" width="6" height="12" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="12" stroke="rgba(0,0,0,0.22)" stroke-width="1.5"/><line x1="1" y1="0" x2="1" y2="12" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/></pattern>`;
+        } else if (ml === 'nid_abeille') {
+          cashPat = `<pattern id="cmPat" width="10" height="10" patternUnits="userSpaceOnUse"><polygon points="5,1 9,3 9,7 5,9 1,7 1,3" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/></pattern>`;
+        } else if (ml === 'torsades') {
+          cashPat = `<pattern id="cmPat" width="12" height="18" patternUnits="userSpaceOnUse"><path d="M3 0 Q9 4.5 3 9 Q9 13.5 3 18" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.6"/></pattern>`;
+        }
+
+        const cashFill = (d, extra = '') => `
+          <path d="${d}" fill="${baseColor}" ${extra}/>
+          ${cashPat ? `<path d="${d}" fill="url(#cmPat)" ${extra}/>` : ''}
+          <path d="${d}" fill="url(#mj3dShade)" ${extra}/>
+        `;
+
+        let viewBox = '0 0 240 408';
+        let focusLabel = `${(getStyleOptionObj('cachemire','typePiece')||{}).label || 'Cachemire'} · ${ep}`;
+        let bodySvg = '';
+
+        if (tp === 'plaid_design') {
+          viewBox = '16 56 208 308';
+          const plaidPath = 'M 34 86 Q 120 74 206 86 L 212 332 Q 120 346 28 332 Z';
+          bodySvg = `
+            <rect x="24" y="76" width="192" height="268" rx="18" fill="#FAF6F0" stroke="#D5C6B4" stroke-width="1.2"/>
+            ${cashFill(plaidPath, `stroke="rgba(46,37,31,0.35)" stroke-width="${strokeW}"`)}
+            <path d="M 34 86 Q 120 74 206 86" fill="none" stroke="#E3C69E" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M 28 332 Q 120 346 212 332" fill="none" stroke="#E3C69E" stroke-width="2" stroke-dasharray="6 4"/>
+          `;
+        } else if (tp === 'jogging_ensemble') {
+          viewBox = '32 142 176 254';
+          const legW = cp === 'oversize' ? 32 : cp === 'ajustee' ? 21 : 27;
+          const jogPath = `M 78 166 L 162 166 L 166 244 L ${156 + legW/2} 376 L 128 376 L 120 258 L 112 376 L ${84 - legW/2} 376 L 74 244 Z`;
+          bodySvg = `
+            <ellipse cx="120" cy="394" rx="50" ry="7" fill="rgba(46,37,31,0.14)"/>
+            ${cashFill(jogPath, `stroke="rgba(46,37,31,0.35)" stroke-width="${strokeW}"`)}
+            <rect x="78" y="164" width="84" height="14" rx="5" fill="rgba(0,0,0,0.16)" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            <path d="M 116 178 L 112 204 M 124 178 L 128 204" stroke="#E3C69E" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="${84 - legW/2}" y="364" width="${legW}" height="12" rx="4" fill="rgba(0,0,0,0.2)"/>
+            <rect x="128" y="364" width="${legW}" height="12" rx="4" fill="rgba(0,0,0,0.2)"/>
+          `;
+        } else {
+          // Pull / Cardigan / Polo 100 % Cachemire
+          viewBox = '28 46 184 236';
+          const leftX = 76 - widthDelta;
+          const rightX = 164 + widthDelta;
+          const pullPath = `M 102 68 L ${leftX} 82 L 54 206 L 76 212 L 90 134 L 90 254 L 150 254 L 150 134 L 164 212 L 186 206 L ${rightX} 82 L 138 68 Z`;
+          let collarSvg = '';
+          if (tp === 'pull_roule') {
+            collarSvg = `<rect x="104" y="48" width="32" height="26" rx="6" fill="${baseColor}" stroke="rgba(46,37,31,0.38)" stroke-width="${strokeW}"/>`;
+          } else if (tp === 'polo_cachemire') {
+            collarSvg = `<path d="M 102 68 L 120 82 L 138 68 L 144 76 L 120 88 L 96 76 Z" fill="${baseColor}" stroke="#E3C69E" stroke-width="1.2"/><line x1="120" y1="86" x2="120" y2="124" stroke="rgba(0,0,0,0.35)" stroke-width="1.4"/>`;
+          } else {
+            collarSvg = `<path d="M 102 68 Q 120 82 138 68" fill="none" stroke="#E3C69E" stroke-width="2.4"/>`;
+          }
+          let cardiganSvg = '';
+          if (tp === 'cardigan') {
+            cardiganSvg = `
+              <line x1="120" y1="74" x2="120" y2="254" stroke="rgba(0,0,0,0.42)" stroke-width="1.6"/>
+              ${[106,134,162,190,218].map((y) => `<circle cx="120" cy="${y}" r="2.8" fill="#E3C69E" stroke="#2E251F" stroke-width="0.7"/>`).join('')}
+            `;
+          }
+          bodySvg = `
+            <rect x="110" y="48" width="20" height="24" rx="8" fill="#E6DACA" stroke="#BFA98E" stroke-width="1"/>
+            ${cashFill(pullPath, `stroke="rgba(46,37,31,0.35)" stroke-width="${strokeW}"`)}
+            ${!isBack ? collarSvg + cardiganSvg : `<line x1="120" y1="72" x2="120" y2="252" stroke="rgba(0,0,0,0.18)" stroke-width="1" stroke-dasharray="4 3"/>`}
+            <rect x="90" y="240" width="60" height="14" rx="4" fill="rgba(0,0,0,0.16)"/>
+          `;
+        }
+
+        const mailleObj = getStyleOptionObj('cachemire', 'maille') || { label: 'Jersey', cn: '' };
+        const motifObj  = getStyleOptionObj('cachemire', 'motif')  || { label: 'Uni', cn: '' };
+        const coupeObj  = getStyleOptionObj('cachemire', 'coupe')  || { label: 'Droite', cn: '' };
+        const epObj     = getStyleOptionObj('cachemire', 'epaisseur') || { label: '4 fils', desc: '' };
+
+        const pieceImgMap = {
+          pull_rond: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80',
+          pull_roule: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=80',
+          cardigan: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80',
+          polo_cachemire: 'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=900&q=80',
+          jogging_ensemble: 'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=80',
+          plaid_design: 'https://images.unsplash.com/photo-1580301762395-2764a2576bc6?auto=format&fit=crop&w=900&q=80',
+        };
+        const refImg = pieceImgMap[tp] || pieceImgMap.pull_rond;
+
+        return `
+          <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand shadow-soft p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.16em] text-cognac font-semibold">Références Cachemire · 0,30 €/g</div>
+                <div class="text-sm font-editorial font-semibold text-espresso">${focusLabel}</div>
+              </div>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-linen border border-sand text-cocoa font-cn">内蒙古羊绒</span>
+            </div>
+
+            <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-sand/80 bg-linen">
+              <img src="${refImg}" alt="${focusLabel}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/85 via-espresso/45 to-transparent p-3 text-cream">
+                <div class="text-[10px] uppercase tracking-wider text-[#E3C69E]">Photo d’inspiration du modèle</div>
+                <div class="text-xs font-medium">${epObj.label} · ${coupeObj.label}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="rounded-2xl bg-linen/80 border border-sand/80 p-2.5 flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-xl border border-sand shrink-0 shadow-inner" style="background:${baseColor}"></span>
+                <div class="min-w-0">
+                  <div class="text-[9.5px] uppercase tracking-wider text-stone">Teinte</div>
+                  <div class="font-medium text-espresso truncate">${colObj.label}</div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-linen/80 border border-sand/80 p-2.5 flex items-center gap-2.5">
+                <svg viewBox="0 0 36 36" class="w-7 h-7 rounded-xl border border-sand shrink-0 bg-white">
+                  <defs>${cashPat}</defs>
+                  <rect x="0" y="0" width="36" height="36" fill="${baseColor}"/>
+                  ${cashPat ? `<rect x="0" y="0" width="36" height="36" fill="url(#cmPat)"/>` : ''}
+                </svg>
+                <div class="min-w-0">
+                  <div class="text-[9.5px] uppercase tracking-wider text-stone">Motif</div>
+                  <div class="font-medium text-espresso truncate">${motifObj.label}</div>
+                </div>
+              </div>
+              <div class="col-span-2 rounded-2xl bg-linen/80 border border-sand/80 p-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[9.5px] uppercase tracking-wider text-stone">Maille &amp; Épaisseur</div>
+                  <div class="font-medium text-espresso">${mailleObj.label} · ${epObj.label}</div>
+                </div>
+                <span class="text-[10px] font-cn text-vicuna">${mailleObj.cn || ''}</span>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-sand/70 flex items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-wider text-stone">Teinte rapide</span>
+              <div class="flex items-center gap-1.5">${quickColors}</div>
+            </div>
+          </div>
+        `;
+      }
+
       // En mode Focus sur Pantalon, Gilet ou Chemise, on retire la veste pour révéler tous les détails
       const showVeste = hasPiece('veste') && !(isFocus && (activeTab === 'pantalon' || activeTab === 'gilet' || activeTab === 'chemise'));
       const showPant  = hasPiece('pantalon');
@@ -1587,28 +1859,6 @@
           focusLabel = 'Zoom Chemise';
         }
       }
-
-      // Motif SVG dynamique superposé à la couleur choisie
-      let patOverlay = '';
-      if (pat === 'rayures') {
-        patOverlay = `<pattern id="mjPat" width="10" height="10" patternUnits="userSpaceOnUse"><line x1="3" y1="0" x2="3" y2="10" stroke="rgba(255,255,255,0.28)" stroke-width="1"/></pattern>`;
-      } else if (pat === 'prince_galles') {
-        patOverlay = `<pattern id="mjPat" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 4 H16 M0 12 H16 M4 0 V16 M12 0 V16" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/><path d="M0 8 H16 M8 0 V16" stroke="rgba(0,0,0,0.22)" stroke-width="1"/></pattern>`;
-      } else if (pat === 'fenetre') {
-        patOverlay = `<pattern id="mjPat" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0 H18 M0 0 V18" fill="none" stroke="rgba(227,198,158,0.34)" stroke-width="1"/></pattern>`;
-      } else if (pat === 'chevrons') {
-        patOverlay = `<pattern id="mjPat" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0 L12 6 M0 12 L6 6 L12 12" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/></pattern>`;
-      } else if (pat === 'pied_poule') {
-        patOverlay = `<pattern id="mjPat" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="5" height="5" fill="rgba(255,255,255,0.18)"/><rect x="5" y="5" width="5" height="5" fill="rgba(0,0,0,0.18)"/></pattern>`;
-      } else if (pat === 'faux_uni') {
-        patOverlay = `<pattern id="mjPat" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.7" fill="rgba(255,255,255,0.16)"/></pattern>`;
-      }
-
-      const fabricFill = (pathD, extraAttrs = '') => `
-        <path d="${pathD}" fill="${baseColor}" ${extraAttrs}/>
-        ${patOverlay ? `<path d="${pathD}" fill="url(#mjPat)" ${extraAttrs}/>` : ''}
-        <path d="${pathD}" fill="url(#mj3dShade)" ${extraAttrs}/>
-      `;
 
       // --- PANTALON ---
       let pantSvg = '';
@@ -1769,7 +2019,6 @@
 
           let lapels = '';
           if (sv.revers === 'chale') {
-            // Col châle : courbe continue élégante sans cran
             lapels = `
               <path d="M 104 68 C 91 96, 94 130, 120 ${btnY} L 120 ${btnY - 8} C 107 124, 105 94, 111 69 Z" fill="${baseColor}" stroke="rgba(0,0,0,0.35)" stroke-width="0.9"/>
               <path d="M 104 68 C 91 96, 94 130, 120 ${btnY} L 120 ${btnY - 8} C 107 124, 105 94, 111 69 Z" fill="rgba(255,255,255,0.14)" ${lapStroke}/>
@@ -1777,7 +2026,6 @@
               <path d="M 136 68 C 149 96, 146 130, 120 ${btnY} L 120 ${btnY - 8} C 133 124, 135 94, 129 69 Z" fill="rgba(255,255,255,0.14)" ${lapStroke}/>
             `;
           } else if (sv.revers === 'pointe') {
-            // Revers en pointe (Peak) : pointe nette qui remonte vers l'épaule
             const leftPeakX = 104 - lw;
             const rightPeakX = 136 + lw;
             const leftLapel = `M 108 68 L 97 86 L 103 91 L ${leftPeakX} 83 L 120 ${btnY} L 120 ${btnY - 10} L 111 70 Z`;
@@ -1789,7 +2037,6 @@
               <path d="${rightLapel}" fill="rgba(255,255,255,0.11)" ${lapStroke} stroke-linejoin="miter"/>
             `;
           } else {
-            // Revers cranté (Notch) : cran net en V sur le côté
             const leftOutX = 104 - lw;
             const rightOutX = 136 + lw;
             const leftLapel = `M 108 68 L 95 88 L 102 92 L ${leftOutX} 98 L 120 ${btnY} L 120 ${btnY - 10} L 111 70 Z`;
@@ -1802,7 +2049,6 @@
             `;
           }
 
-          // Boutons
           let btns = '';
           if (sv.croisure === 'croise_6x2') {
             btns = [146,164,182].map((y, idx) => `<circle cx="110" cy="${y}" r="2.6" fill="${idx===0?'rgba(227,198,158,0.6)':'#E3C69E'}"/><circle cx="130" cy="${y}" r="2.6" fill="${idx===0?'rgba(227,198,158,0.6)':'#E3C69E'}"/>`).join('');
@@ -1816,7 +2062,6 @@
             btns = `<line x1="120" y1="${btnY}" x2="120" y2="224" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/><circle cx="120" cy="${btnY+4}" r="2.6" fill="#E3C69E"/><circle cx="120" cy="${btnY+22}" r="2.6" fill="#E3C69E"/>`;
           }
 
-          // Poches veste
           let pock = '';
           if (sv.poches === 'plaquees') {
             pock = `<path d="M 88 188 H 108 V 206 Q 108 212 98 212 Q 88 212 88 206 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/><path d="M 132 188 H 152 V 206 Q 152 212 142 212 Q 132 212 132 206 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>`;
@@ -1848,19 +2093,7 @@
       }
 
       const mannequinBase = `
-        <defs>
-          <linearGradient id="mj3dShade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(0,0,0,0.26)"/>
-            <stop offset="28%" stop-color="rgba(255,255,255,0.12)"/>
-            <stop offset="55%" stop-color="rgba(255,255,255,0.02)"/>
-            <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
-          </linearGradient>
-          <radialGradient id="mjNeckWood" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#D7B284"/>
-            <stop offset="100%" stop-color="#5E432C"/>
-          </radialGradient>
-          ${patOverlay}
-        </defs>
+        ${defsBlock}
         <ellipse cx="120" cy="396" rx="52" ry="8" fill="rgba(46,37,31,0.14)"/>
         <rect x="110" y="48" width="20" height="24" rx="8" fill="#E6DACA" stroke="#BFA98E" stroke-width="1"/>
         <ellipse cx="120" cy="46" rx="11" ry="4.5" fill="url(#mjNeckWood)"/>
@@ -1870,7 +2103,6 @@
           const shirtBody = `M 100 68 L 68 80 L 58 196 L 74 198 L 84 126 L 86 196 ${shirtHem === 'L 154 198 L 86 198' ? 'L 154 196' : 'Q 120 206 154 196'} L 156 126 L 166 198 L 182 196 L 172 80 L 140 68 Z`;
           let sDet = '';
           if (!isBack) {
-            // Col
             if (sc.col === 'mao') {
               sDet += `<path d="M 106 66 Q 120 62 134 66 L 134 74 Q 120 71 106 74 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
             } else if (sc.col === 'italien') {
@@ -1882,7 +2114,6 @@
             } else {
               sDet += `<path d="M 105 66 L 120 76 L 135 66 L 133 83 L 120 77 L 107 83 Z" fill="#FFFFFF" stroke="#BFA98E" stroke-width="1.2"/>`;
             }
-            // Gorge
             if (sc.gorge === 'americaine') {
               sDet += `<rect x="116.5" y="76" width="7" height="118" fill="rgba(230,218,202,0.28)" stroke="#D5C6B4" stroke-width="0.9"/>`;
             } else if (sc.gorge === 'cachee') {
@@ -1893,18 +2124,15 @@
             if (sc.gorge !== 'cachee') {
               sDet += [92,110,128,146,164,182].map((y) => `<circle cx="120" cy="${y}" r="1.5" fill="#C9B79F"/>`).join('');
             }
-            // Poche poitrine
             if (sc.poche === 'une') {
               sDet += `<path d="M 131 102 H 146 V 117 L 138.5 121 L 131 117 Z" fill="rgba(230,218,202,0.22)" stroke="#BFA98E" stroke-width="1.1"/>`;
             }
-            // Poignets
             if (sc.poignets === 'mousquetaire') {
               sDet += `<rect x="57" y="184" width="18" height="14" fill="#F8F4EE" stroke="#BE6A3B" stroke-width="1.1"/><rect x="64" y="189" width="4" height="3" fill="#BE6A3B"/><rect x="165" y="184" width="18" height="14" fill="#F8F4EE" stroke="#BE6A3B" stroke-width="1.1"/><rect x="172" y="189" width="4" height="3" fill="#BE6A3B"/>`;
             } else {
               sDet += `<line x1="58" y1="186" x2="75" y2="188" stroke="#CBBBA7" stroke-width="1"/><line x1="165" y1="188" x2="182" y2="186" stroke="#CBBBA7" stroke-width="1"/>`;
             }
           } else {
-            // Dos de chemise
             sDet += `<line x1="82" y1="92" x2="158" y2="92" stroke="#D5C6B4" stroke-width="1"/>`;
             if (sc.dos === 'lisse_pinces') {
               sDet += `<line x1="103" y1="130" x2="103" y2="188" stroke="#C9B79F" stroke-width="1.1"/><line x1="137" y1="130" x2="137" y2="188" stroke="#C9B79F" stroke-width="1.1"/>`;
@@ -1920,12 +2148,6 @@
         <path d="M 88 376 L 112 376 L 112 387 Q 98 392 84 386 Z" fill="#2E251F"/>
         <path d="M 128 376 L 152 376 L 156 386 Q 142 392 128 387 Z" fill="#2E251F"/>
       `;
-
-      const quickColors = FABRIC_COLORS.slice(0, 7).map((c) => `
-        <button type="button" onclick="updateFabric('color', '${c.id}')" title="${c.label}"
-          class="w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${state.fabric.color === c.id ? 'border-cognac scale-115 shadow-sm' : 'border-white/80 hover:scale-105'}"
-          style="background:${c.hex}"></button>
-      `).join('');
 
       return `
         <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand shadow-soft p-4 sm:p-5 flex flex-col items-center">
@@ -2099,21 +2321,24 @@
      * =========================================================================
      */
     function renderProjetSection() {
-      const garmentCards = GARMENT_TYPES.map((g) => {
+      const tailleurGarments = GARMENT_TYPES.filter((g) => g.universe === 'tailleur');
+      const cachemireGarments = GARMENT_TYPES.filter((g) => g.universe === 'cachemire');
+
+      const renderGarmentCard = (g) => {
         const active = state.garmentType === g.id;
         return `
           <button type="button" onclick="selectGarmentType('${g.id}')"
-            class="p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+            class="p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
               active ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-espresso border-sand hover:border-vicuna'
             }">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-semibold text-sm">${g.label}</span>
-              <span class="text-[11px] font-cn ${active ? 'text-[#E3C69E]' : 'text-stone'}">${g.cn}</span>
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <span class="font-semibold text-sm leading-snug">${g.label}</span>
+              <span class="text-[10.5px] font-cn shrink-0 ${active ? 'text-[#E3C69E]' : 'text-stone'}">${g.cn}</span>
             </div>
-            <p class="text-[11px] ${active ? 'text-cream/75' : 'text-stone'}">${g.desc}</p>
+            <p class="text-[11px] leading-snug ${active ? 'text-cream/75' : 'text-stone'}">${g.desc}</p>
           </button>
         `;
-      }).join('');
+      };
 
       const timelineHtml = PROCESS_STEPS.map((st) => `
         <div class="p-3.5 rounded-2xl bg-white/85 border border-sand/90">
@@ -2127,101 +2352,299 @@
 
       return `
         <div class="space-y-6">
-          <!-- Hero -->
-          <div class="hero-atelier-card text-cream rounded-3xl p-7 sm:p-9 shadow-soft relative overflow-hidden border border-espresso/20 min-h-[240px] flex items-center">
+          <!-- Hero Éditorial Allure D’Yci -->
+          <div class="hero-atelier-card text-cream rounded-3xl p-7 sm:p-9 shadow-soft relative overflow-hidden border border-espresso/20 min-h-[250px] flex items-center">
             <div class="relative z-10 max-w-2xl">
-              <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                <span class="text-[11px] uppercase tracking-[0.22em] text-[#E3C69E] font-medium">Maison Joffre · Paris — Shanghai</span>
-                <span class="text-[10px] font-num px-2.5 py-0.5 rounded-full bg-cream/15 border border-cream/25 text-cream">Dossier ${state.orderCode}</span>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-[#E3C69E] font-medium">Allure D’Yci · Paris — Shanghai</span>
+                <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-cream/15 border border-cream/25 text-cream">Homme &amp; Femme</span>
+                <span class="text-[10px] font-num px-2.5 py-0.5 rounded-full bg-cream/10 border border-cream/20 text-[#E3C69E]">Dossier ${state.orderCode}</span>
               </div>
-              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mb-2.5 leading-tight">
-                L’allure parisienne, la main shanghaïenne
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mb-3 leading-tight">
+                Nos secrets d’allure, partagés sur mesure
               </h2>
-              <p class="text-sm text-cream/85 leading-relaxed font-light">
-                Nommée d’après l’historique <em class="text-[#E3C69E] not-italic font-normal">avenue Joffre</em> à Shanghai, notre maison va bien au-delà du costume classique : <strong class="text-cream font-medium">100 % sur mesure et création libre</strong>. Manteaux, costumes de soirée, cols Mao, ensembles d’été ou pièces de créateur — montrez une photo à notre maître tailleur, <em class="text-[#E3C69E] not-italic font-normal">tout est réalisable</em>.
+              <p class="text-sm text-cream/90 leading-relaxed font-light">
+                Imaginé par Victor D. &amp; Changtao Y., partagé en cercle intime. À force de recevoir les compliments de notre entourage au quotidien et d’aider nos amis à faire réaliser leurs pièces auprès de notre maître tailleur shanghaïen et de notre atelier de cachemire, nous ouvrons aujourd’hui ce coin de partage : liberté créative totale sur photo et qualité surprenante garantie.
               </p>
             </div>
           </div>
 
+          <!-- Nos Deux Ateliers de Confiance -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-6 shadow-card flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Univers 01 · Couture</span>
+                  <span class="text-[11px] font-cn text-vicuna">上海高定裁缝</span>
+                </div>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier Tailleur Sur Mesure</h2>
+                <p class="text-xs text-stone mt-2 leading-relaxed">
+                  Un maître couturier d’une maîtrise rare : costumes structurés, manteaux, robes de soirée, ensembles élégants ou pièces de créateur homme &amp; femme. Montrez une photo, tout est réalisable.
+                </p>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-sand/70 flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Costumes 2 &amp; 3 pièces</span>
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Manteaux &amp; Robes de soirée</span>
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Création Libre sur photo</span>
+              </div>
+            </div>
+
+            <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-6 shadow-card flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-vicuna font-semibold">Univers 02 · Maille</span>
+                  <span class="text-[11px] font-cn text-vicuna">100% 顶级羊绒定制</span>
+                </div>
+                <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Atelier 100 % Cachemire</h2>
+                <p class="text-xs text-stone mt-2 leading-relaxed">
+                  Cachemire de première qualité en sourcing direct de Mongolie-Intérieure, tricoté en 2, 4 ou 6 fils au tarif transparent de 0,30 €/g. Repères pull : ~250–350 g (2 fils), ~400–550 g (4 fils), ~600–750 g (6 fils).
+                </p>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-sand/70 flex flex-wrap gap-1.5 text-[10.5px] text-cocoa">
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Mongolie-Intérieure · 0,30 €/g</span>
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">2 · 4 · 6 fils</span>
+                <span class="px-2.5 py-1 rounded-full bg-linen border border-sand">Pulls, Joggings &amp; Plaids</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Fresque Collection Privée -->
           ${renderFresqueCollectionCard()}
 
-          <!-- Choix du mode de parcours -->
-          <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button type="button" onclick="selectFlowMode('full')"
-              class="p-6 rounded-3xl border text-left transition-all cursor-pointer ${
-                state.flowMode === 'full'
-                  ? 'bg-cream border-cognac ring-2 ring-cognac/20 shadow-soft'
-                  : 'bg-cream/85 border-sand hover:border-oat'
-              }">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5 rounded-full ${state.flowMode === 'full' ? 'bg-cognac text-cream' : 'bg-linen text-stone'}">Recommandé</span>
-                <span class="text-xs font-cn text-stone">全流程定制</span>
+          <!-- Sélection du projet : Tailleur ou 100 % Cachemire -->
+          <section class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6 shadow-soft space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Étape 1 · Votre Pièce</span>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-0.5">Que souhaitez-vous faire réaliser ?</h3>
               </div>
-              <h3 class="font-editorial text-2xl font-semibold text-espresso mb-1">Créer mon projet sur mesure</h3>
-              <p class="text-xs text-stone leading-relaxed">
-                Choisissez vos inspirations (ou importez jusqu’à 5 photos), personnalisez les détails de coupe, découvrez les tissus recommandés puis saisissez vos mesures.
-              </p>
-            </button>
-
-            <button type="button" onclick="selectFlowMode('quick')"
-              class="p-6 rounded-3xl border text-left transition-all cursor-pointer ${
-                state.flowMode === 'quick'
-                  ? 'bg-cream border-cognac ring-2 ring-cognac/20 shadow-soft'
-                  : 'bg-cream/85 border-sand hover:border-oat'
-              }">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5 rounded-full ${state.flowMode === 'quick' ? 'bg-espresso text-cream' : 'bg-linen text-stone'}">Accès direct</span>
-                <span class="text-xs font-cn text-stone">仅量体与联系</span>
-              </div>
-              <h3 class="font-editorial text-2xl font-semibold text-espresso mb-1">Prise de mesures &amp; Contact</h3>
-              <p class="text-xs text-stone leading-relaxed">
-                Vous avez déjà discuté du modèle avec Victor ou Changtao ? Passez directement à votre fiche client, au relevé de mesures guidé et à l’envoi PDF.
-              </p>
-            </button>
-          </section>
-
-          <!-- Sélection des pièces concernées -->
-          <section class="bg-cream/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 border border-sand shadow-soft">
-            <div class="mb-4 pb-3 border-b border-sand/80">
-              <span class="text-[11px] uppercase tracking-[0.16em] text-vicuna font-medium">Parcours adaptatif</span>
-              <h3 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">Que souhaitez-vous confectionner ?</h3>
-              <p class="text-xs text-stone mt-0.5">Seules les options de coupe et les mesures correspondant à votre choix seront affichées.</p>
+              <span class="text-xs text-stone">Vestiaire Homme &amp; Femme · 100 % sur mesure</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${garmentCards}
+
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-vicuna">
+                <span>Atelier Tailleur · Couture</span>
+                <span class="h-px flex-1 bg-sand"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${tailleurGarments.map(renderGarmentCard).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider font-semibold text-cognac">
+                <span>Atelier 100 % Cachemire · Maille Sur Mesure</span>
+                <span class="h-px flex-1 bg-sand"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${cachemireGarments.map(renderGarmentCard).join('')}
+              </div>
             </div>
           </section>
 
-          <!-- Processus Maison Joffre -->
-          <section class="bg-cream/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border border-sand shadow-soft">
-            <div class="flex items-center justify-between mb-3.5">
-              <h3 class="font-editorial text-xl font-semibold text-espresso">Comment se déroule votre commande</h3>
-              <span class="text-[11px] text-stone">Atelier Shanghai · Suivi Paris</span>
+          <!-- Choix du mode de parcours + CTA -->
+          <section class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6 shadow-card space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <button type="button" onclick="selectFlowMode('full')"
+                class="p-5 rounded-2xl border text-left transition-all cursor-pointer ${
+                  state.flowMode === 'full'
+                    ? 'bg-linen/90 border-cognac ring-2 ring-cognac/20 shadow-xs'
+                    : 'bg-white border-sand hover:border-oat'
+                }">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5 rounded-full ${state.flowMode === 'full' ? 'bg-cognac text-cream' : 'bg-linen text-stone'}">Recommandé</span>
+                  <span class="text-xs font-cn text-stone">全流程定制</span>
+                </div>
+                <h4 class="font-editorial text-xl font-semibold text-espresso mb-1">Parcours complet (Photos, Style &amp; Mesures)</h4>
+                <p class="text-xs text-stone leading-relaxed">
+                  Importez vos photos d’inspiration, ajustez les détails de coupe ou de maille, choisissez la teinte puis relevez vos mesures.
+                </p>
+              </button>
+
+              <button type="button" onclick="selectFlowMode('quick')"
+                class="p-5 rounded-2xl border text-left transition-all cursor-pointer ${
+                  state.flowMode === 'quick'
+                    ? 'bg-linen/90 border-cognac ring-2 ring-cognac/20 shadow-xs'
+                    : 'bg-white border-sand hover:border-oat'
+                }">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5 rounded-full ${state.flowMode === 'quick' ? 'bg-cognac text-cream' : 'bg-linen text-stone'}">Express</span>
+                  <span class="text-xs font-cn text-stone">快速量体</span>
+                </div>
+                <h4 class="font-editorial text-xl font-semibold text-espresso mb-1">Saisie rapide des mesures</h4>
+                <p class="text-xs text-stone leading-relaxed">
+                  Vous avez déjà discuté du modèle avec Victor D. ou Changtao Y. ? Passez directement à votre fiche client et au relevé de mesures.
+                </p>
+              </button>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="button" onclick="startJourney()"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-espresso hover:bg-cocoa text-cream font-medium text-sm transition-all shadow-card cursor-pointer">
+                Commencer mon dossier (${getGarmentObj().label}) →
+              </button>
+            </div>
+          </section>
+
+          <!-- Processus Allure D’Yci -->
+          <section class="bg-cream/90 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-vicuna font-semibold">Comment ça fonctionne</span>
+                <h3 class="font-editorial text-2xl font-semibold text-espresso">De l’envie à votre pièce livrée</h3>
+              </div>
+              <span class="text-xs font-cn text-stone hidden sm:inline">定制流程</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
               ${timelineHtml}
             </div>
           </section>
-
-          <div class="flex justify-end">
-            <button type="button" onclick="startJourney()"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso hover:bg-cocoa text-cream font-medium text-sm transition-all shadow-card cursor-pointer">
-              <span>${state.flowMode === 'full' ? 'Commencer : Modèle & Coupe' : 'Aller à la Fiche Client & Mesures'}</span>
-              <svg class="w-4 h-4 text-[#E3C69E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          </div>
         </div>
       `;
     }
 
-    /**
-     * =========================================================================
-     * ÉTAPE 1 : MODÈLE, INSPIRATIONS & CONFIGURATEUR MODULABLE
-     * =========================================================================
-     */
     function renderModeleSection() {
       const pieces = activePieces();
       if (!pieces.includes(state.configPieceTab)) state.configPieceTab = pieces[0];
+
+      if (isCachemire()) {
+        const scash = state.style.cachemire || defaultState.style.cachemire;
+        const epVal = scash.epaisseur || '4fils';
+        const epOptions = [
+          { value: '2fils', label: '2 fils', cn: '2股轻薄', weight: 'Pull ~250–350 g' },
+          { value: '4fils', label: '4 fils', cn: '4股加厚', weight: 'Pull ~400–550 g' },
+          { value: '6fils', label: '6 fils', cn: '6股重磅', weight: 'Pull ~600–750 g' },
+        ];
+        const colObj = FABRIC_COLORS.find((c) => c.id === state.fabric.color) || FABRIC_COLORS[0];
+        const delVal = state.fabric.delivery || DELIVERY_OPTIONS[0].id;
+        const maxP = getMaxPhotos();
+        const photos = state.inspirationPhotos || [];
+
+        const photosGrid = photos.map((p) => `
+          <div class="relative group rounded-2xl overflow-hidden border border-sand bg-white aspect-square shadow-card">
+            <img src="${p.dataUrl}" alt="${escapeHtml(p.caption || 'Inspiration cachemire')}" class="w-full h-full object-cover" />
+            <button type="button" onclick="removePhoto('${p.id}')" title="Supprimer"
+              class="absolute top-2 right-2 w-7 h-7 rounded-full bg-espresso/80 hover:bg-espresso text-cream text-xs flex items-center justify-center cursor-pointer">×</button>
+          </div>
+        `).join('');
+
+        const delHtml = DELIVERY_OPTIONS.map((d) => {
+          const act = delVal === d.id;
+          return `
+            <button type="button" onclick="updateFabric('delivery', '${d.id}')" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+              act ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-espresso border-sand hover:border-cognac'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold">${d.label} · ${d.delay}</span>
+                <span class="text-[10px] font-cn ${act ? 'text-[#E3C69E]' : 'text-vicuna'}">${d.cn || ''}</span>
+              </div>
+              <p class="text-[11px] mt-1 ${act ? 'text-cream/80' : 'text-stone'}">${d.desc || ''}</p>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-6">
+            <div class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-6 shadow-soft">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-cognac font-semibold">Parcours Cachemire Direct · Sans Configurateur</span>
+                <span class="text-xs font-cn text-vicuna">100% 内蒙古羊绒 · 来图定制</span>
+              </div>
+              <h2 class="font-editorial text-3xl font-semibold text-espresso">Photos, Épaisseur, Couleur &amp; Livraison</h2>
+              <p class="text-xs text-stone mt-1.5 leading-relaxed">
+                Importez vos photos d’inspiration trouvées en ligne (jusqu’à ${maxP} photos), précisez l’épaisseur en fils, la teinte souhaitée et votre mode de livraison.
+              </p>
+
+              <!-- 1. Photos -->
+              <div class="mt-5">
+                <div class="flex items-center justify-between mb-2.5">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-espresso">1. Photos d’inspiration (${photos.length}/${maxP})</label>
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cognac hover:bg-cognac-hover text-cream text-xs font-medium cursor-pointer shadow-card">
+                    <span>+ Ajouter des photos</span>
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoInputChange(this)" />
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${photosGrid}
+                  ${photos.length < maxP ? `
+                    <label class="aspect-square rounded-2xl border-2 border-dashed border-oat hover:border-cognac bg-linen/70 flex flex-col items-center justify-center text-center p-3 cursor-pointer transition-colors">
+                      <span class="text-2xl text-cognac leading-none">+</span>
+                      <span class="text-[11px] font-medium text-espresso mt-1.5">Importer</span>
+                      <span class="text-[10px] text-stone">JPG, PNG, WEBP</span>
+                      <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoInputChange(this)" />
+                    </label>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- 2. Épaisseur -->
+              <div class="mt-6 pt-5 border-t border-sand/70">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-2.5">2. Épaisseur du cachemire</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  ${epOptions.map((o) => {
+                    const act = epVal === o.value;
+                    return `
+                      <button type="button" onclick="updateStyle('cachemire', 'epaisseur', '${o.value}')" class="p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                        act ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-espresso border-sand hover:border-cognac'
+                      }">
+                        <div class="flex items-center justify-between">
+                          <span class="text-sm font-semibold">${o.label}</span>
+                          <span class="text-[10px] font-cn ${act ? 'text-[#E3C69E]' : 'text-vicuna'}">${o.cn}</span>
+                        </div>
+                        <p class="text-[11px] mt-1 ${act ? 'text-cream/80' : 'text-stone'}">${o.weight}</p>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- 3. Couleur -->
+              <div class="mt-6 pt-5 border-t border-sand/70">
+                <div class="flex items-center justify-between mb-2.5">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-espresso">3. Couleur souhaitée</label>
+                  <span class="text-xs text-cocoa font-medium">${colObj.label}</span>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                  ${FABRIC_COLORS.map((c) => {
+                    const act = state.fabric.color === c.id;
+                    return `
+                      <button type="button" onclick="updateFabric('color', '${c.id}')" title="${c.label}"
+                        class="px-3 py-1.5 rounded-full border text-xs flex items-center gap-2 cursor-pointer transition-all ${
+                          act ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-espresso border-sand hover:border-cognac'
+                        }">
+                        <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background:${c.hex}"></span>
+                        <span>${c.label}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- 4. Livraison -->
+              <div class="mt-6 pt-5 border-t border-sand/70">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-2.5">4. Livraison souhaitée</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${delHtml}
+                </div>
+              </div>
+
+              <!-- Notes -->
+              <div class="mt-6 pt-5 border-t border-sand/70">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-2">Précisions (dimensions plaid, coupe, détails)</label>
+                <textarea rows="2" oninput="state.style.notesStyle = this.value; saveState();" placeholder="Ex. : pull col rond un peu large, ou plaid 150×200 cm avec franges..."
+                  class="w-full rounded-2xl sartorial-input p-3 text-xs">${escapeHtml(state.style.notesStyle || '')}</textarea>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+                <button type="button" onclick="setSection('profil')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cognac hover:bg-cognac-hover text-cream text-xs sm:text-sm font-semibold shadow-card cursor-pointer">
+                  <span>Suivant : Profil &amp; Mesures</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
 
       const tabsHtml = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
@@ -2347,16 +2770,20 @@
               <div class="mt-5 p-5 rounded-2xl bg-linen/90 border border-cognac/35 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <label class="text-xs font-semibold uppercase tracking-wider text-cognac">
-                    Cahier des charges &amp; Notes détaillées — Création Libre (自由定制说明)
+                    ${isCachemire() ? 'Notes, Dimensions &amp; Détails — 100 % Cachemire (羊绒定制说明)' : 'Cahier des charges &amp; Notes détaillées — Création Libre (自由定制说明)'}
                   </label>
                   <span class="text-[10px] text-stone">Inclus dans le dossier PDF</span>
                 </div>
                 <p class="text-xs text-stone leading-relaxed">
-                  Décrivez librement votre projet : type de pièce (manteau, veste col Mao, ensemble soirée, chemise créateur…), coupe souhaitée, tombé, doublure, boutons, détails particuliers à reproduire d’après vos photos.
+                  ${isCachemire()
+                    ? 'Précisez vos envies : épaisseur souhaitée, type de col ou bord-côtes, couleurs exactes, motifs jacquard/rayures, ou dimensions exactes si vous commandez un plaid design (ex. 150 × 200 cm).'
+                    : 'Décrivez librement votre projet : type de pièce (manteau, veste col Mao, robe, ensemble soirée, chemise créateur…), coupe souhaitée, tombé, doublure, boutons ou détails à reproduire d’après vos photos.'}
                 </p>
-                <textarea rows="6" oninput="updateField('notes', this.value)"
-                  placeholder="Ex. : Manteau croisé long en cachemire bleu marine inspiré de la photo 1, avec revers pointe larges comme sur la photo 2, boutons en corne foncée, longueur sous le genou, doublure bemberg ton sur ton..."
-                  class="sartorial-input w-full rounded-2xl px-4 py-3.5 text-sm leading-relaxed resize-y">${escapeHtml(state.notes || '')}</textarea>
+                <textarea rows="5" oninput="updateStyle('notesStyle', null, this.value)"
+                  placeholder="${isCachemire()
+                    ? 'Ex. : Pull col roulé 6 fils en côtes anglaises gris perle chiné, coupe légèrement ample inspirée de la photo 1 — ou Plaid design 160 × 220 cm en 6 fils motif géométrique crème & camel...'
+                    : 'Ex. : Manteau croisé long en cachemire bleu marine inspiré de la photo 1, revers pointe larges comme sur la photo 2, boutons corne foncée, longueur sous le genou...'}"
+                  class="sartorial-input w-full rounded-2xl px-4 py-3.5 text-sm leading-relaxed resize-y">${escapeHtml(state.style.notesStyle || '')}</textarea>
               </div>
             ` : ''}
 
@@ -2425,23 +2852,32 @@
           </section>
 
           <!-- Galerie inspirations classiques -->
-          <section class="bg-cream/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 border border-sand shadow-soft">
-            <div class="mb-5">
-              <span class="text-[11px] uppercase tracking-[0.16em] text-vicuna font-medium">Bibliothèque Maison Joffre</span>
-              <h3 class="font-editorial text-2xl font-semibold text-espresso">Ou partez d’une silhouette sartoriale classique</h3>
-              <p class="text-xs text-stone mt-0.5">Sélectionner une inspiration pré-configure automatiquement la coupe et les matières correspondantes (modifiables librement ensuite).</p>
+          ${!isCachemire() ? `
+          <section class="bg-cream/90 backdrop-blur-sm rounded-3xl border border-sand p-5 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-vicuna font-medium">Repères rapides (optionnel)</span>
+                <h3 class="font-editorial text-xl font-semibold text-espresso">Ou pré-configurer depuis une base classique</h3>
+              </div>
+              <button type="button" onclick="state.showClassicLibrary = !state.showClassicLibrary; render();"
+                class="px-4 py-2 rounded-full text-xs font-medium border border-sand bg-white hover:border-cognac text-espresso transition-all cursor-pointer self-start sm:self-auto">
+                ${state.showClassicLibrary ? 'Masquer les bases classiques ▲' : 'Voir les silhouettes de base ▼'}
+              </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${galleryCards}
-            </div>
+            ${state.showClassicLibrary ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 pt-4 border-t border-sand/70">
+                ${galleryCards}
+              </div>
+            ` : ''}
           </section>
+          ` : ''}
         `;
       } else {
         // Configurateur modulable
         const pieceSubTabs = pieces.length > 1 ? `
           <div class="flex flex-wrap gap-2 mb-5">
             ${pieces.map((p) => {
-              const lbl = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : 'Gilet · 马夹';
+              const lbl = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : p === 'cachemire' ? '100 % Cachemire · 羊绒定制' : 'Gilet · 马夹';
               const act = state.configPieceTab === p;
               return `<button type="button" onclick="setConfigPieceTab('${p}')" class="px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                 act ? 'bg-espresso text-cream border-espresso shadow-card' : 'bg-white text-stone border-sand hover:text-espresso'
@@ -2689,6 +3125,53 @@
           </button>
         `;
       }).join('');
+
+      if (isCachemire()) {
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-cognac font-medium">Étape 2 · 100 % Cachemire &amp; Livraison</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso mt-0.5">Teinte, Fil &amp; Livraison</h2>
+              </div>
+              <span class="text-xs font-cn text-stone">100% 顶级羊绒配色与交付</span>
+            </div>
+
+            <section class="bg-espresso text-cream rounded-3xl p-6 shadow-soft border border-espresso/20">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-[#E3C69E] font-semibold">Fibre Sélectionnée · Qualité Supérieure</span>
+                <span class="text-xs font-cn text-[#E3C69E]">100% 精选羊绒纱线</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-semibold">100 % Cachemire de Mongolie-Intérieure — Vente au poids à 0,30 €/g</h3>
+              <p class="text-xs text-cream/80 mt-1.5 leading-relaxed max-w-2xl">
+                Cachemire de première qualité en sourcing direct de Mongolie-Intérieure, tricoté sur machine de précision en 2, 4 ou 6 fils. Repères de poids pour un pull adulte : 2 fils ≈ 250–350 g · 4 fils ≈ 400–550 g · 6 fils ≈ 600–750 g. Victor D. &amp; Changtao Y. vous enverront le nuancier réel des fils disponibles.
+              </p>
+            </section>
+
+            <section class="bg-cream/95 backdrop-blur-sm rounded-3xl border border-sand p-5 sm:p-6 shadow-card space-y-5">
+              <div>
+                <h3 class="font-editorial text-2xl font-semibold text-espresso mb-3">Teinte souhaitée <span class="text-sm font-cn font-normal text-stone ml-1">色系偏好</span></h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">${colorCards}</div>
+              </div>
+              <div class="pt-4 border-t border-sand/70">
+                <h3 class="font-editorial text-2xl font-semibold text-espresso mb-3">Mode de livraison <span class="text-sm font-cn font-normal text-stone ml-1">配送方式</span></h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${deliveryCards}</div>
+              </div>
+              <div class="pt-4 border-t border-sand/70">
+                <label class="block text-xs uppercase tracking-wider font-semibold text-vicuna mb-2">Remarques sur la couleur ou le fil (optionnel)</label>
+                <textarea rows="3" oninput="updateFabric('notesFabric', this.value)"
+                  placeholder="Ex. : Teinte précise souhaitée (écru chaud, vert sauge, bordeaux profond...), mélange bicolore, ou demande de nuancier..."
+                  class="sartorial-input w-full rounded-2xl px-4 py-3 text-sm">${escapeHtml(state.fabric.notesFabric || '')}</textarea>
+              </div>
+            </section>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="setSection(getPrevSection())" class="px-5 py-2.5 rounded-full border border-sand bg-white hover:border-oat text-xs sm:text-sm font-medium text-stone hover:text-espresso transition-all cursor-pointer">← Retour</button>
+              <button type="button" onclick="setSection(getNextSection())" class="px-6 py-3 rounded-full bg-espresso hover:bg-cocoa text-cream text-xs sm:text-sm font-medium transition-all shadow-card cursor-pointer">Continuer →</button>
+            </div>
+          </div>
+        `;
+      }
 
       return `
         <div class="space-y-6">
@@ -3075,7 +3558,7 @@
      */
     function renderRecapSection() {
       const pieces = activePieces();
-      const reqList = MEASUREMENTS.filter((m) => pieces.includes(m.section) && m.required);
+      const reqList = MEASUREMENTS.filter((m) => activeMeasureSections().includes(m.section) && m.required);
       const reqMissing = reqList.filter((m) => !isFilled(m.id)).length;
       const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -3088,7 +3571,7 @@
         const delObj = DELIVERY_OPTIONS.find((d) => d.id === state.fabric.delivery) || DELIVERY_OPTIONS[0];
 
         const pieceDetailHtml = pieces.map((p) => {
-          const title = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : 'Gilet · 马夹';
+          const title = p === 'veste' ? 'Veste · 上衣' : p === 'pantalon' ? 'Pantalon · 西裤' : p === 'chemise' ? 'Chemise · 衬衫' : p === 'cachemire' ? '100 % Cachemire · 羊绒定制' : 'Gilet · 马夹';
           const items = (STYLE_OPTIONS[p] || []).filter((g) => !g.showIf || g.showIf(state)).map((g) => {
             const opt = getStyleOptionObj(p, g.key);
             return `<div class="flex justify-between gap-2 text-xs py-1 border-b border-sand/50 last:border-0"><span class="text-stone">${g.title}</span><span class="font-medium text-espresso text-right">${opt ? opt.label : '—'}</span></div>`;
@@ -3194,7 +3677,7 @@
             </div>
           ` : `
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium">
-              ✓ Dossier complet : vous pouvez télécharger votre PDF bilingue et contacter Victor &amp; Changtao pour recevoir les propositions d’étoffes et le chiffrage.
+              ✓ Dossier complet : vous pouvez télécharger votre PDF bilingue et contacter Victor D. &amp; Changtao Y. pour recevoir les propositions d’étoffes et le chiffrage.
             </div>
           `}
 
@@ -3401,7 +3884,7 @@
 
       const titleX = M + 104;
       ctx.fillStyle = '#BE6A3B'; ctx.font = `600 17px ${sansFr}`;
-      ctx.fillText(`MAISON JOFFRE  ·  PARIS — SHANGHAI  ·  ${getGarmentObj().label.toUpperCase()}`, titleX, M + 4);
+      ctx.fillText(`ALLURE D’YCI  ·  PARIS — SHANGHAI  ·  ${getGarmentObj().label.toUpperCase()}`, titleX, M + 4);
       ctx.fillStyle = '#2E251F'; ctx.font = `700 46px ${serifFr}`;
       ctx.fillText(pageTitleFr, titleX, M + 30);
 
@@ -3428,7 +3911,7 @@
       ctx.strokeStyle = '#E6DACA'; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(M, footY - 18); ctx.lineTo(CW - M, footY - 18); ctx.stroke();
       ctx.fillStyle = '#73665A'; ctx.font = `500 16px ${sansFr}`; ctx.textAlign = 'left';
-      ctx.fillText('MAISON JOFFRE  ·  Paris — Shanghai  ·  Atelier Sur Mesure', M, footY);
+      ctx.fillText('ALLURE D’YCI  ·  Paris — Shanghai  ·  Tailleur & 100 % Cachemire · Victor D. & Changtao Y.', M, footY);
       ctx.textAlign = 'center'; ctx.font = `400 17px ${serifCn}`;
       ctx.fillText('私人定制专属档案', CW / 2, footY - 1);
       ctx.textAlign = 'right'; ctx.font = `400 15px ${sansFr}`; ctx.fillStyle = '#8C7E71';
@@ -3779,7 +4262,12 @@
       ctx.fillStyle = '#F5EFE7'; ctx.font = `600 18px ${sansFr}`; ctx.fillText('ORIENTATION TISSUS, RENDU & LIVRAISON', M + 24, fabY + 15);
       ctx.textAlign = 'right'; ctx.fillStyle = '#E3C69E'; ctx.font = `500 20px ${serifCn}`; ctx.fillText('面料方向与交付偏好', M + W - 24, fabY + 13); ctx.textAlign = 'left';
 
-      const fabCols = [
+      const fabCols = isCachemire() ? [
+        { kFr: 'UNIVERS & FIBRE', kCn: '精选材质', v1: '100 % Pur Cachemire', v2: '100% 顶级羊绒 · 精密机织' },
+        { kFr: 'ÉPAISSEUR & MAILLE', kCn: '股数与针法', v1: `${(getStyleOptionObj('cachemire','epaisseur')||{}).label || '4 fils'}`, v2: `${(getStyleOptionObj('cachemire','maille')||{}).label || 'Jersey'} (${(getStyleOptionObj('cachemire','maille')||{}).cn || ''})` },
+        { kFr: 'TEINTE & MOTIF', kCn: '色系与花型', v1: `${colObj.label} · ${(getStyleOptionObj('cachemire','motif')||{}).label || 'Uni'}`, v2: `${colObj.cn} · ${(getStyleOptionObj('cachemire','motif')||{}).cn || '纯色'}`, swatch: colObj.hex },
+        { kFr: 'LIVRAISON SOUHAITÉE', kCn: '配送方式', v1: `${delObj.label} (${delObj.delay})`, v2: `${delObj.cn} · Tricotage 1–2 sem.` },
+      ] : [
         { kFr: 'RENDU & SAISON', kCn: '质感与季节', v1: `${renObj.label} · ${seaObj.label}`, v2: `${renObj.cn} · ${seaObj.cn} (${seaObj.weight})` },
         { kFr: 'MATIÈRE PRÉFÉRÉE', kCn: '推荐面料', v1: fabObj.name, v2: `${fabObj.cn} · ${fabObj.weight}` },
         { kFr: 'TEINTE & MOTIF', kCn: '色系与花型', v1: `${colObj.label} · ${patObj.label}`, v2: `${colObj.cn} · ${patObj.cn}`, swatch: colObj.hex },
@@ -3816,8 +4304,8 @@
 
       pieces.forEach((p, idx) => {
         const px = M + idx * (pColW + gap);
-        const titleFr = p === 'veste' ? 'DÉTAILS VESTE' : p === 'pantalon' ? 'DÉTAILS PANTALON' : p === 'chemise' ? 'DÉTAILS CHEMISE' : 'DÉTAILS GILET';
-        const titleCn = p === 'veste' ? '上衣款式细节' : p === 'pantalon' ? '西裤款式细节' : p === 'chemise' ? '衬衫款式细节' : '马夹款式细节';
+        const titleFr = p === 'veste' ? 'DÉTAILS VESTE' : p === 'pantalon' ? 'DÉTAILS PANTALON' : p === 'chemise' ? 'DÉTAILS CHEMISE' : p === 'cachemire' ? 'DÉTAILS 100 % CACHEMIRE' : 'DÉTAILS GILET';
+        const titleCn = p === 'veste' ? '上衣款式细节' : p === 'pantalon' ? '西裤款式细节' : p === 'chemise' ? '衬衫款式细节' : p === 'cachemire' ? '100%羊绒针织细节' : '马夹款式细节';
 
         ctx.save(); rrPath(ctx, px, detY, pColW, detH, 22); ctx.fillStyle = 'rgba(255,255,255,0.93)';
         ctx.shadowColor = 'rgba(46,37,31,0.05)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; ctx.fill(); ctx.restore();
@@ -4022,7 +4510,7 @@
     }
 
     function getPdfFilename() {
-      return `Maison_Joffre_${state.orderCode}_${getSafeClientSlug()}.pdf`;
+      return `Allure_DYci_${state.orderCode}_${getSafeClientSlug()}.pdf`;
     }
 
     async function generateBilingualPDF() {
@@ -4074,9 +4562,9 @@
       const delObj = DELIVERY_OPTIONS.find((d) => d.id === state.fabric.delivery);
 
       const lines = [
-        `Bonjour Victor, bonjour Changtao,`,
+        `Bonjour Victor D., bonjour Changtao Y.,`,
         ``,
-        `Veuillez trouver ci-joint mon dossier sur mesure Maison Joffre (${fn}).`,
+        `Veuillez trouver ci-joint mon dossier sur mesure Allure D’Yci (${fn}).`,
         `Code dossier — ${state.orderCode}`,
         `Projet — ${getGarmentObj().label}`,
         `Client — ${clientName}`,
@@ -4101,7 +4589,7 @@
 
     function buildFullSummaryText() {
       const lines = [
-        `MAISON JOFFRE (PARIS · SHANGHAI) — DOSSIER ${state.orderCode}`,
+        `ALLURE D’YCI (PARIS · SHANGHAI) — DOSSIER ${state.orderCode}`,
         `Projet : ${getGarmentObj().label} (${state.flowMode === 'full' ? 'Parcours complet' : 'Mesures rapides'})`,
         `Client : ${state.profile.nom || 'Non renseigné'} | Contact : ${state.profile.telephone || '—'}`,
         `Gabarit : ${state.profile.sexe === 'F' ? 'Femme' : 'Homme'} · ${state.profile.taille || '—'} cm · ${state.profile.poids || '—'} kg`,
@@ -4123,7 +4611,7 @@
 
     function openGmailCompose() {
       const clientName = state.profile.nom || 'Client';
-      const subject = `Maison Joffre [${state.orderCode}] — ${getGarmentObj().label} · ${clientName}`;
+      const subject = `Allure D’Yci [${state.orderCode}] — ${getGarmentObj().label} · ${clientName}`;
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSimpleEmailBody())}`;
       window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     }
@@ -4151,7 +4639,7 @@
         const file = new File([blob], getPdfFilename(), { type: 'application/pdf' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
-            title: `Maison Joffre [${state.orderCode}]`,
+            title: `Allure D’Yci [${state.orderCode}]`,
             text: `Destinataires — ${TARGET_EMAILS.join(', ')}\n\n${buildSimpleEmailBody()}`,
             files: [file],
           });
@@ -4167,7 +4655,25 @@
      * =========================================================================
      */
     function selectFlowMode(mode) { state.flowMode = mode; saveState(); render(); }
-    function selectGarmentType(type) { state.garmentType = type; saveState(); render(); }
+    function selectGarmentType(type) {
+      state.garmentType = type;
+      if (type === 'creation_libre') {
+        state.modelTab = 'inspiration';
+      } else if (type === 'cachemire_pull') {
+        state.style.cachemire.typePiece = 'pull_rond';
+        state.configPieceTab = 'cachemire';
+      } else if (type === 'cachemire_jogging') {
+        state.style.cachemire.typePiece = 'jogging_ensemble';
+        state.configPieceTab = 'cachemire';
+      } else if (type === 'cachemire_plaid') {
+        state.style.cachemire.typePiece = 'plaid_design';
+        state.style.cachemire.epaisseur = '6fils';
+        state.style.cachemire.coupe = 'oversize';
+        state.configPieceTab = 'cachemire';
+      }
+      saveState();
+      render();
+    }
     function startJourney() { setSection(state.flowMode === 'full' ? 'modele' : 'profil'); }
     function setSection(sec) { state.section = sec; saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function setModelTab(tab) { state.modelTab = tab; saveState(); render(); }
@@ -4176,7 +4682,8 @@
     function toggleShowOptional(sec) { state.showOptional[sec] = !state.showOptional[sec]; saveState(); render(); }
     function toggleChecklist(id) { state.checklist[id] = !state.checklist[id]; saveState(); render(); }
     function updateProfile(field, value, shouldRender = true) { state.profile[field] = value; saveState(); if (shouldRender) render(); }
-    function updateStyle(piece, key, value) { state.style[piece][key] = value; saveState(); render(); }
+    function updateStyle(piece, key, value) {
+      if (piece === 'notesStyle' && key === null) { state.style.notesStyle = value; saveState(); return; } state.style[piece][key] = value; saveState(); render(); }
     function toggleStyleBool(piece, key) { state.style[piece][key] = !state.style[piece][key]; saveState(); render(); }
     function updateFabric(key, value) { state.fabric[key] = value; saveState(); render(); }
     function selectMeasurement(sec, id) { state.activeStep[sec] = id; saveState(); render(); }
